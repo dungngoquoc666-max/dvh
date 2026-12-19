@@ -1,0 +1,552 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ôn tập giao tiếp đa văn hóa</title>
+<meta name="claude:search" content="Web trắc nghiệm ôn thi môn Giao tiếp đa văn hóa bằng tiếng Việt. Có câu hỏi 4 đáp án và đúng/sai về giao tiếp, sốc văn hóa, văn hóa Việt Nam, Mỹ, Pháp, Trung Quốc, Nhật Bản, Hàn Quốc, Ả Rập, làm việc nhóm và lắng nghe. Mỗi câu có giải thích, đảo câu hỏi và đáp án mỗi lần làm lại. Giống một bộ đề luyện thi hoặc flashcard quiz.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: một cột 720px. Trang chủ cấu hình đề, màn làm bài một câu mỗi lần, màn kết quả có phân tích theo bài và xem lại từng câu. */
+:root{
+  --bg:#EFF2F7; --surface:#FFFFFF; --surface-2:#F5F7FB; --ink:#142033; --muted:#556375; --line:#D7DEE9;
+  --accent:#233E9B; --accent-ink:#FFFFFF; --accent-soft:#E4EAFA; --accent-line:#B7C4F0;
+  --ok:#14744A; --ok-soft:#E1F3E9; --ok-line:#9ED3B7;
+  --bad:#B42F2F; --bad-soft:#FBE6E6; --bad-line:#EDB1B1;
+  --amber:#9A5B00; --amber-soft:#FCEFD6;
+  --shadow:0 1px 2px rgba(20,32,51,.06),0 6px 20px rgba(20,32,51,.05);
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1520; --surface:#162131; --surface-2:#1B283B; --ink:#E8EDF5; --muted:#9AA8BA; --line:#2A3A52;
+    --accent:#93A6FF; --accent-ink:#0B1330; --accent-soft:#1F2C54; --accent-line:#3A4D8F;
+    --ok:#52C890; --ok-soft:#14352A; --ok-line:#2C7556;
+    --bad:#FF8585; --bad-soft:#3C1D22; --bad-line:#80373D;
+    --amber:#F2B04D; --amber-soft:#3A2B10;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1520; --surface:#162131; --surface-2:#1B283B; --ink:#E8EDF5; --muted:#9AA8BA; --line:#2A3A52;
+  --accent:#93A6FF; --accent-ink:#0B1330; --accent-soft:#1F2C54; --accent-line:#3A4D8F;
+  --ok:#52C890; --ok-soft:#14352A; --ok-line:#2C7556;
+  --bad:#FF8585; --bad-soft:#3C1D22; --bad-line:#80373D;
+  --amber:#F2B04D; --amber-soft:#3A2B10;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.55;
+  padding-block:20px 56px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.wrap{max-width:720px; margin:0 auto; min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+
+/* ── Trang chủ ── */
+.hero{padding:12px 0 22px}
+.eyebrow{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+.hero h1{font-size:clamp(30px,7vw,44px); line-height:1.1; font-weight:800; letter-spacing:-.02em; margin-top:8px}
+.hero .lede{color:var(--muted); margin-top:12px; max-width:56ch}
+.greet{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:16px; font-size:14px; color:var(--muted)}
+.greet span{white-space:nowrap}
+.greet span:not(:last-child)::after{content:"·"; margin-left:14px; color:var(--line)}
+.last{margin-top:14px; display:inline-flex; gap:8px; align-items:center; font-size:14px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 14px}
+.last b{font-variant-numeric:tabular-nums}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:20px}
+.card + .card{margin-top:14px}
+.field + .field{margin-top:22px}
+.label{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.label .links{display:flex; gap:14px; text-transform:none; letter-spacing:0; font-weight:600; font-size:13px}
+.linkbtn{background:none; border:0; padding:2px 0; color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px}
+
+.chips{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+.chip{display:flex; align-items:center; gap:10px; text-align:left; background:var(--surface-2); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0}
+.chip .box{flex:none; width:20px; height:20px; border-radius:6px; border:1.5px solid var(--muted); display:grid; place-items:center; color:transparent}
+.chip .nm{min-width:0; display:flex; flex-direction:column; line-height:1.3}
+.chip .nm small{font-size:12px; color:var(--muted); font-weight:600}
+.chip .nm span{font-size:14px; font-weight:500}
+.chip .n{margin-left:auto; flex:none; font-size:13px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent)}
+.chip[aria-pressed="true"] .box{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.chip[aria-pressed="true"] .n{color:var(--accent)}
+
+.seg{display:flex; flex-wrap:wrap; gap:8px}
+.seg button{flex:1 1 auto; min-width:76px; background:var(--surface-2); border:1.5px solid var(--line); border-radius:10px; padding:9px 14px; font-weight:600; font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.modes{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.mode{text-align:left; background:var(--surface-2); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px}
+.mode b{display:block; font-size:15px}
+.mode small{display:block; color:var(--muted); font-size:13px; line-height:1.4; margin-top:2px}
+.mode[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent)}
+.toggle{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:0; padding:0}
+.toggle .sw{flex:none; width:44px; height:26px; border-radius:999px; background:var(--line); position:relative; transition:background .15s}
+.toggle .sw::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.toggle[aria-pressed="true"] .sw{background:var(--accent)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+.toggle b{display:block; font-size:15px}
+.toggle small{display:block; color:var(--muted); font-size:13px; line-height:1.4}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface); padding:12px 20px; font-weight:700; font-size:16px}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn.ghost{background:transparent}
+.startbar{margin-top:20px}
+.startbar .hint{font-size:13px; color:var(--muted); text-align:center; margin-top:8px}
+
+/* ── Làm bài ── */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+.qtop .count{font-weight:700; font-variant-numeric:tabular-nums}
+.qtop .sp{flex:1}
+.qtop .timer{font-variant-numeric:tabular-nums; color:var(--muted); font-size:14px; font-weight:600}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:.04em; padding:3px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.pill.amber{background:var(--amber-soft); color:var(--amber)}
+.bar{height:6px; background:var(--line); border-radius:999px; overflow:hidden; margin-bottom:16px}
+.bar i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .2s}
+.qmeta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.qtext{font-size:clamp(18px,3.6vw,21px); line-height:1.45; font-weight:600; margin-bottom:18px}
+.opts{display:grid; gap:10px}
+.opt{display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; background:var(--surface-2); border:1.5px solid var(--line); border-radius:12px; padding:13px 14px; min-width:0}
+.opt .k{flex:none; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:700; font-size:14px; background:var(--surface); border:1.5px solid var(--line); color:var(--muted)}
+.opt .t{flex:1; min-width:0; padding-top:2px; overflow-wrap:anywhere}
+.opt .mk{flex:none; width:22px; height:22px; display:none; align-self:center}
+.opt.sel{background:var(--accent-soft); border-color:var(--accent)}
+.opt.sel .k{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.opt.ok{background:var(--ok-soft); border-color:var(--ok)}
+.opt.ok .k{background:var(--ok); border-color:var(--ok); color:var(--surface)}
+.opt.ok .mk{display:block; color:var(--ok)}
+.opt.bad{background:var(--bad-soft); border-color:var(--bad)}
+.opt.bad .k{background:var(--bad); border-color:var(--bad); color:var(--surface)}
+.opt.bad .mk{display:block; color:var(--bad)}
+.opt.dim{opacity:.6}
+.opt:disabled{cursor:default}
+.tf{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.tf .opt{justify-content:center; align-items:center; padding:20px 14px; font-size:18px; font-weight:700}
+.tf .opt .t{flex:none; padding:0}
+.tf .opt .mk{align-self:center}
+
+.fb{margin-top:16px; border-radius:12px; padding:14px 16px; border:1.5px solid; font-size:15px}
+.fb.ok{background:var(--ok-soft); border-color:var(--ok-line)}
+.fb.bad{background:var(--bad-soft); border-color:var(--bad-line)}
+.fb .hd{font-weight:800; margin-bottom:4px}
+.fb.ok .hd{color:var(--ok)}
+.fb.bad .hd{color:var(--bad)}
+.fb .why{color:var(--ink)}
+.fb .ans{margin-top:4px; font-weight:600}
+
+.nav{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap}
+.nav .sp{flex:1}
+.nav .btn{min-width:120px}
+.confirm{margin-top:16px; background:var(--amber-soft); border:1.5px solid var(--amber); border-radius:12px; padding:14px 16px}
+.confirm p{font-weight:600; margin-bottom:12px}
+.confirm .row{display:flex; gap:10px; flex-wrap:wrap}
+
+.navgrid{display:flex; flex-wrap:wrap; gap:6px; margin-top:16px}
+.navgrid button{width:36px; height:36px; border-radius:9px; border:1.5px solid var(--line); background:var(--surface); font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; padding:0}
+.navgrid button.has{background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent)}
+.navgrid button.ok{background:var(--ok-soft); border-color:var(--ok-line); color:var(--ok)}
+.navgrid button.bad{background:var(--bad-soft); border-color:var(--bad-line); color:var(--bad)}
+.navgrid button.cur{outline:2.5px solid var(--ink); outline-offset:1px}
+
+/* ── Kết quả ── */
+.score{display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center}
+.ring{--p:0; width:120px; height:120px; border-radius:50%; display:grid; place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), var(--line) 0)}
+.ring div{width:92px; height:92px; border-radius:50%; background:var(--surface); display:grid; place-items:center; text-align:center; line-height:1.1}
+.ring b{font-size:28px; font-weight:800; font-variant-numeric:tabular-nums}
+.ring small{display:block; font-size:12px; color:var(--muted); font-weight:600}
+.score h2{font-size:24px; font-weight:800; letter-spacing:-.01em}
+.score p{color:var(--muted); margin-top:4px}
+.stats{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:10px; font-size:14px}
+.stats span b{font-variant-numeric:tabular-nums}
+.stats .g{color:var(--ok)} .stats .r{color:var(--bad)} .stats .m{color:var(--amber)}
+.sect{font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 12px}
+.tb{display:grid; gap:12px}
+.tb .row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; font-size:14px}
+.tb .row .nm{min-width:0; overflow-wrap:anywhere}
+.tb .row .v{font-weight:700; font-variant-numeric:tabular-nums}
+.tb .row .tr{grid-column:1/-1; height:8px; background:var(--line); border-radius:999px; overflow:hidden}
+.tb .row .tr i{display:block; height:100%; background:var(--ok); border-radius:999px}
+.tb .row.low .tr i{background:var(--bad)}
+.tb .row.mid .tr i{background:var(--amber)}
+.actions{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.actions .wide{grid-column:1/-1}
+.filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.filters button{border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 14px; font-weight:600; font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.rv{background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; min-width:0}
+.rv.ok{border-left:6px solid var(--ok)}
+.rv.bad{border-left:6px solid var(--bad)}
+.rv .hd{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; font-size:13px; font-weight:700; color:var(--muted)}
+.rv .res{font-weight:800}
+.rv .res.ok{color:var(--ok)} .rv .res.bad{color:var(--bad)} .rv .res.skip{color:var(--amber)}
+.rv .qq{font-weight:600; margin-bottom:10px}
+.rv .opts{gap:6px}
+.rv .opt{padding:8px 12px; font-size:15px; cursor:default}
+.rv .opt .k{width:24px; height:24px; font-size:12px}
+.rv .opt .tag{flex:none; font-size:12px; font-weight:700; align-self:center}
+.rv .why{margin-top:10px; font-size:14.5px; color:var(--ink); background:var(--surface-2); border-radius:10px; padding:10px 12px}
+.rv .why b{color:var(--accent)}
+.rv .tfline{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:15px}
+.rv .tfline b.ok{color:var(--ok)} .rv .tfline b.bad{color:var(--bad)}
+.empty{color:var(--muted); text-align:center; padding:24px 0}
+.foot{margin-top:24px; font-size:12.5px; color:var(--muted); line-height:1.5}
+
+@media (max-width:520px){
+  .card{padding:16px}
+  .modes{grid-template-columns:1fr}
+  .score{grid-template-columns:1fr; justify-items:center; text-align:center}
+  .stats{justify-content:center}
+  .actions{grid-template-columns:1fr}
+  .nav .btn{flex:1}
+  .chips{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const DATA = {"topics":[{"id":"b1","tag":"Bài 1","name":"Tổng quan về giao tiếp & đa văn hóa"},{"id":"b2","tag":"Bài 2","name":"Toàn cầu hóa & sốc văn hóa"},{"id":"b3","tag":"Bài 3","name":"Giao tiếp phi ngôn ngữ & khoảng cách"},{"id":"b4","tag":"Bài 4","name":"Văn hóa giao tiếp của người Việt Nam"},{"id":"b5","tag":"Bài 5","name":"Văn hóa giao tiếp Mỹ & Pháp"},{"id":"b6","tag":"Bài 6","name":"Trung Quốc, Nhật Bản, Hàn Quốc & Ả Rập"},{"id":"b7","tag":"Bài 7","name":"Làm việc nhóm đa văn hóa & lắng nghe"},{"id":"b8","tag":"Đề ôn","name":"Kỹ năng giao tiếp chung"}],"questions":[{"t":"b1","k":"tf","q":"Đa dạng văn hóa là phương tiện hiệu quả để thúc đẩy hiểu biết lẫn nhau và chống lại định kiến.","a":true,"e":"Đúng.","id":1},{"t":"b2","k":"tf","q":"Lứa tuổi và giai đoạn phát triển của mỗi cá nhân ảnh hưởng đến cách họ nhận biết thế giới, trong đó có giao tiếp.","a":true,"e":"Đúng theo tài liệu.","id":2},{"t":"b6","k":"mc","q":"Trong đàm thoại kinh doanh với người Ả Rập, nếu được mời trà hoặc cà phê, bạn nên làm gì?","o":["Mời lại bằng rượu","Từ chối để tỏ ra khiêm tốn","Uống hết ít nhất 1 cốc cho lịch sự","Chỉ nhấp một ngụm"],"a":2,"e":"Uống hết ít nhất một cốc trà hoặc cà phê là phép lịch sự.","id":3},{"t":"b6","k":"tf","q":"Trên quốc kỳ Hàn Quốc, thái cực màu đỏ là dương và màu xanh dương là âm.","a":true,"e":"Đúng.","id":4},{"t":"b1","k":"mc","q":"Giao tiếp được chia thành các loại nào theo vị thế?","o":["Giao tiếp trực tiếp, gián tiếp","Giao tiếp chính thức, không chính thức","Giao tiếp cá nhân, nhóm","Giao tiếp thế mạnh, thế cân bằng, thế yếu"],"a":3,"e":"Theo vị thế, giao tiếp gồm: thế mạnh, thế cân bằng, thế yếu. Các cách chia kia là theo tính chất tiếp xúc, quy cách hoặc số người tham gia.","id":5},{"t":"b7","k":"mc","q":"Mức độ lắng nghe cao nhất là gì?","o":["Lắng nghe chọn lọc","Lắng nghe đồng cảm","Phớt lờ","Lắng nghe giả vờ"],"a":1,"e":"Đồng cảm là mức cao nhất trong 5 mức độ lắng nghe.","id":6},{"t":"b5","k":"mc","q":"Cách bắt tay phù hợp theo văn hóa Mỹ là gì?","o":["Cúi chào, không bắt tay","Bắt nhẹ và hơi lỏng","Dùng cả bàn tay, bắt chặt, thể hiện thân thiện, nhiệt tình, tự tin","Chỉ chạm đầu ngón tay"],"a":2,"e":"Người Mỹ bắt tay khi chào hỏi, bắt chặt cả bàn tay để thể hiện thân thiện, nhiệt tình, tự tin.","id":7},{"t":"b6","k":"mc","q":"Quốc kỳ Nhật Bản có đặc điểm gì?","o":["Nền xanh, kiếm trắng","Nền trắng, vòng tròn đỏ ở giữa","Nền đỏ, 5 sao vàng","Nền trắng, thái cực đỏ xanh và 4 quẻ"],"a":1,"e":"Quốc kỳ Nhật Bản: nền trắng, vòng tròn đỏ ở giữa, tượng trưng đất nước mặt trời mọc.","id":8},{"t":"b2","k":"mc","q":"Trước toàn cầu hóa, Việt Nam đưa ra giải pháp văn hóa nào?","o":["Đóng cửa với văn hóa bên ngoài","Thay thế văn hóa truyền thống bằng văn hóa hiện đại","Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc","Tiếp nhận hoàn toàn văn hóa nước ngoài"],"a":2,"e":"Giải pháp của Việt Nam là xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc.","id":9},{"t":"b4","k":"mc","q":"Quy định về quà tặng cho các phái đoàn nước ngoài thăm chính thức tại Việt Nam là gì?","o":["Là hàng nhập khẩu cao cấp","Là sản phẩm của nước phái đoàn","Là tiền mặt hoặc vàng bạc","Là sản phẩm do nước ta sản xuất và thể hiện đặc trưng bản sắc văn hóa dân tộc Việt Nam"],"a":3,"e":"Quà tặng phái đoàn nước ngoài phải do Việt Nam sản xuất và mang đặc trưng bản sắc văn hóa dân tộc.","id":10},{"t":"b1","k":"tf","q":"Giao tiếp chính thức có thông tin chính xác cao vì vấn đề trao đổi đã được xác định và cân nhắc trước.","a":true,"e":"Đúng. Họp hành, đàm phán là ví dụ của giao tiếp chính thức.","id":11},{"t":"b7","k":"mc","q":"Quá trình hình thành và phát triển nhóm làm việc gồm 5 giai đoạn theo thứ tự nào?","o":["Hình thành → Sóng gió → Thể hiện → Ổn định → Kết thúc","Hình thành → Sóng gió → Ổn định → Thể hiện → Kết thúc","Hình thành → Ổn định → Sóng gió → Thể hiện → Kết thúc","Sóng gió → Hình thành → Ổn định → Thể hiện → Kết thúc"],"a":1,"e":"5 giai đoạn: hình thành, sóng gió, ổn định, thể hiện, kết thúc.","id":12},{"t":"b1","k":"mc","q":"Tình huống nào sau đây KHÔNG phải là giao tiếp?","o":["Hai đồng nghiệp trao đổi công việc qua điện thoại","Nhân viên báo cáo với trưởng phòng","Đứa bé đang trò chuyện với búp bê","Hai người bạn tán gẫu với nhau"],"a":2,"e":"Giao tiếp là quan hệ giữa người với người. Trẻ nói chuyện với đồ chơi không có đối tác giao tiếp thật sự nên không tính là giao tiếp.","id":13},{"t":"b6","k":"mc","q":"Khi gọi điện thoại cho người Trung Quốc, nên hạn chế gọi vào lúc nào?","o":["Buổi sáng","Buổi tối","Buổi chiều","Buổi trưa"],"a":3,"e":"Nên tránh gọi buổi trưa để không làm phiền giờ nghỉ hoặc ngủ trưa.","id":14},{"t":"b5","k":"mc","q":"Người Mỹ tiên phong trong lĩnh vực ẩm thực nào?","o":["Ẩm thực cổ truyền","Thức ăn nhanh (fast food) và đồ ngọt","Ẩm thực cung đình","Ẩm thực chay"],"a":1,"e":"Mỹ tiên phong về thức ăn nhanh và đồ ngọt.","id":15},{"t":"b6","k":"tf","q":"Nếu không đưa lại danh thiếp cho người Nhật, họ có thể nghĩ bạn không muốn làm quen.","a":true,"e":"Đúng.","id":16},{"t":"b6","k":"tf","q":"Người Trung Quốc thường từ chối thẳng thừng lời mời để thể hiện sự trung thực.","a":false,"e":"Sai. Họ hạn chế từ chối thẳng, thường nói khéo để người mời thấy được tôn trọng.","id":17},{"t":"b6","k":"mc","q":"Biểu tượng động vật, quốc hoa và quốc phục của Hàn Quốc lần lượt là gì?","o":["Đại bàng, hoa hồng, quần jean","Gà trống Gô-loa, hoa Iris, Baroque","Chim trĩ xanh, hoa cúc, Kimono","Hổ Hodori, hoa Mugung, Hanbok"],"a":3,"e":"Hàn Quốc: hổ Hodori, hoa Mugung, Hanbok.","id":18},{"t":"b2","k":"tf","q":"Trong bối cảnh toàn cầu hóa, các quốc gia có xu hướng gia tăng gìn giữ giá trị bản sắc văn hóa của mình.","a":true,"e":"Đúng. Đây là một biểu hiện của toàn cầu hóa, và Việt Nam chọn giải pháp xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc.","id":19},{"t":"b3","k":"tf","q":"Các đặc tính ngôn thanh như cao độ, cường độ, tốc độ và sự im lặng thuộc về cận ngôn.","a":true,"e":"Đúng.","id":20},{"t":"b1","k":"tf","q":"Trong giao tiếp gián tiếp (qua điện thoại, email...), người giao tiếp thường nhìn rõ vẻ mặt của đối tác.","a":false,"e":"Sai. Giao tiếp gián tiếp thường không thấy vẻ mặt người đối thoại, nhưng ít bị hạn chế về không gian.","id":21},{"t":"b6","k":"tf","q":"Người Hàn Quốc có thói quen tự giới thiệu bản thân khi gặp người lạ.","a":false,"e":"Sai. Họ thường nhờ người đi cùng giới thiệu.","id":22},{"t":"b3","k":"mc","q":"Để đạt hiệu quả giao tiếp cao nhất, cần sử dụng phương tiện nào?","o":["Chỉ dùng ngôn ngữ viết","Chỉ dùng phi ngôn ngữ","Kết hợp song song phương tiện ngôn ngữ và phi ngôn ngữ","Chỉ dùng ngôn ngữ nói"],"a":2,"e":"Cần kết hợp song song ngôn ngữ và phi ngôn ngữ.","id":23},{"t":"b4","k":"mc","q":"Người Việt rất coi trọng và thích giao tiếp, thể hiện chủ yếu ở điểm nào?","o":["Thích sống khép kín","Chỉ giao tiếp trong công việc","Thích thăm viếng, hiếu khách","Ít nói, ngại tiếp xúc"],"a":2,"e":"Người Việt coi trọng giao tiếp: thích thăm viếng, hiếu khách.","id":24},{"t":"b6","k":"mc","q":"Cách nhận danh thiếp đúng ở Nhật Bản là gì?","o":["Nhận bằng một tay rồi nhét vào túi quần","Nhận bằng tay trái","Nhận rồi cất ngay không xem","Nhận bằng hai tay, xem ngay, để trên bàn suốt cuộc gặp rồi cất trân trọng vào ví hoặc túi áo"],"a":3,"e":"Trao và nhận danh thiếp bằng hai tay, xem ngay, để trên bàn, sau đó cất trân trọng. Không nhét túi quần.","id":25},{"t":"b6","k":"mc","q":"Món quà nào phù hợp để tặng người Nhật?","o":["Đôi đũa, rượu đắt tiền, bút máy","Bộ dao kéo","Lược","Đồ thủy tinh"],"a":0,"e":"Đũa (có đôi có cặp), rượu đắt tiền, bút máy, hộp danh thiếp là quà phù hợp. Dao kéo, lược, thủy tinh nên tránh.","id":26},{"t":"b5","k":"mc","q":"Quốc hoa của Pháp là hoa nào?","o":["Hoa Iris (diên vĩ)","Hoa Mugung","Hoa hồng","Hoa nhài"],"a":0,"e":"Hoa Iris (diên vĩ) là quốc hoa của Pháp.","id":27},{"t":"b7","k":"tf","q":"Nhóm làm việc đa văn hóa luôn có cùng mức độ kiến thức, giáo dục và kinh nghiệm.","a":false,"e":"Sai. Các thành viên khác nhau về kiến thức, giáo dục, kinh nghiệm, nhận thức và tư duy.","id":28},{"t":"b2","k":"tf","q":"Thuật ngữ toàn cầu hóa ra đời vào khoảng năm 1950.","a":true,"e":"Đúng theo tài liệu.","id":29},{"t":"b1","k":"mc","q":"Chức năng nhận thức của giao tiếp là gì?","o":["Tổ chức và phối hợp hành động","Nhận thức thế giới quan và nhân sinh quan","Thiết lập và củng cố quan hệ giữa các bên","Phê bình và tự phê bình"],"a":1,"e":"Chức năng nhận thức là chức năng nhận thức thế giới quan và nhân sinh quan.","id":30},{"t":"b4","k":"tf","q":"“Miếng trầu là đầu câu chuyện” cho thấy người Việt tế nhị, ý tứ khi bắt đầu giao tiếp.","a":true,"e":"Đúng.","id":31},{"t":"b2","k":"mc","q":"Văn hóa doanh nghiệp bao gồm những yếu tố nào?","o":["Chỉ gồm logo và đồng phục","Giá trị, niềm tin, giả định, hành vi, phong tục, chuẩn mực, tập quán","Chỉ gồm quy chế lương thưởng","Chỉ gồm lợi nhuận và doanh thu"],"a":1,"e":"Văn hóa doanh nghiệp gồm giá trị, niềm tin, giả định, hành vi, phong tục, chuẩn mực, tập quán.","id":32},{"t":"b8","k":"tf","q":"Sự khác biệt về ngôn ngữ, văn hóa và bộ lọc thông tin của người tham gia là những yếu tố ảnh hưởng lớn đến sự sai lệch thông điệp.","a":true,"e":"Đúng. Đây là hai yếu tố được chọn ở câu hỏi chọn 2 đáp án trong đề ôn. Đáp án này suy ra từ lý thuyết phổ biến.","id":33},{"t":"b6","k":"tf","q":"Tại Nhật Bản, quà tặng nên có đôi có cặp, ví dụ đôi đũa.","a":true,"e":"Đúng.","id":34},{"t":"b1","k":"mc","q":"Trường hợp nào sau đây là giao tiếp KHÔNG chính thức?","o":["Hai phái đoàn đàm phán hợp đồng","Giám đốc điều hành chủ trì cuộc họp đầu tuần","Hiệu trưởng công bố quyết định khen thưởng","Hai người bạn đang tán gẫu với nhau"],"a":3,"e":"Giao tiếp không chính thức mang tính cá nhân, không câu nệ thể thức. Họp, công bố quyết định, đàm phán là giao tiếp chính thức.","id":35},{"t":"b6","k":"mc","q":"Tặng rượu cho đối tác Ả Rập trong kinh doanh được xem là gì?","o":["Xúc phạm","Phép lịch sự thông thường","Thể hiện sự sang trọng","Mang lại may mắn"],"a":0,"e":"Rượu bị cấm trong đạo Hồi nên tặng rượu là xúc phạm.","id":36},{"t":"b6","k":"tf","q":"Ở Hàn Quốc, người trẻ nên từ chối nếu người lớn mời rượu.","a":false,"e":"Sai. Không từ chối khi người lớn mời rượu.","id":37},{"t":"b5","k":"mc","q":"Lễ Tạ ơn của Mỹ diễn ra vào thời điểm nào, và món ăn quan trọng nhất là gì?","o":["Thứ Năm đầu tiên của tháng 10, món bánh bí ngô","Thứ Năm lần thứ tư của tháng 11, món gà tây","Cuối tháng 12, món vịt quay","Ngày 4 tháng 7, món bò nướng"],"a":1,"e":"Lễ Tạ ơn rơi vào thứ Năm lần thứ tư của tháng 11. Món quan trọng nhất là gà tây.","id":38},{"t":"b5","k":"tf","q":"Trên bánh LU của Pháp, 52 khía tượng trưng cho 52 ngày.","a":false,"e":"Sai. 52 khía tượng trưng cho 52 tuần.","id":39},{"t":"b5","k":"mc","q":"Ở nhà hàng Mỹ, cách gọi phục vụ phù hợp là gì?","o":["Đứng dậy đi tìm nhân viên","Huýt sáo","Vỗ tay gọi lớn tiếng","Giơ tay cao, chìa ngón tay"],"a":3,"e":"Gọi phục vụ bằng cách giơ tay cao, chìa ngón tay.","id":40},{"t":"b3","k":"mc","q":"Khi giao tiếp, hành động khoanh tay trước ngực dễ khiến người đối diện cảm thấy bạn như thế nào?","o":["Tự tin, quyết đoán","Bảo thủ, không cởi mở","Hào hứng, quan tâm","Thân thiện, dễ gần"],"a":1,"e":"Khoanh tay trước ngực khiến người đối diện cảm thấy bạn bảo thủ, không cởi mở. Trong thương lượng dễ thất bại, nên mở rộng vòng tay để mời mọi người thảo luận.","id":41},{"t":"b6","k":"mc","q":"Điều nào sau đây là kiêng kỵ trong bữa ăn của người Hàn Quốc?","o":["Chờ người lớn tuổi cầm đũa trước","Cắm đũa vào bát cơm","Dùng hai tay nhận ly rượu","Cảm ơn chủ nhà"],"a":1,"e":"Không cắm đũa vào bát cơm, không kê bát cơm lên miệng.","id":42},{"t":"b6","k":"tf","q":"Trên quốc kỳ Trung Quốc, 4 ngôi sao nhỏ tượng trưng cho 4 giai cấp.","a":true,"e":"Đúng: công, nông, trí thức, tư sản dân tộc.","id":43},{"t":"b3","k":"tf","q":"Nhãn giao chế giễu, nhìn trộm hoặc đảo mắt là những điều cần tránh khi giao tiếp.","a":true,"e":"Đúng.","id":44},{"t":"b6","k":"mc","q":"Vì sao người Trung Quốc thường hỏi về lương khi mới quen?","o":["Để tính thuế giúp","Để vay tiền","Để so sánh và chê bai","Để tìm hiểu tổng quan về đối tượng giao tiếp"],"a":3,"e":"Hỏi lương khi mới quen là cách tìm hiểu tổng quan về người đối diện, không có ý xúc phạm.","id":45},{"t":"b2","k":"mc","q":"Rào cản nào được xem là quan trọng nhất khi giao tiếp trong môi trường đa văn hóa?","o":["Ngôn ngữ","Màu sắc trang phục","Khoảng cách địa lý","Thời tiết"],"a":0,"e":"Trong các rào cản (chủ nghĩa vị chủng, thiếu hiểu biết văn hóa, phân biệt đối xử, ngôn ngữ), ngôn ngữ là rào cản quan trọng nhất.","id":46},{"t":"b6","k":"mc","q":"Chủ đề nào nên hỏi thăm khi nói chuyện với người Hàn Quốc?","o":["Gia đình, ăn mặc","Phẫu thuật thẩm mỹ","Tiền bạc","Chính trị"],"a":0,"e":"Nên hỏi thăm gia đình, ăn mặc. Nên tránh tôn giáo, chính trị, tuổi tác, tiền bạc, ngoại hình, phẫu thuật thẩm mỹ.","id":47},{"t":"b2","k":"mc","q":"Theo tài liệu, văn hóa gồm bao nhiêu cấu phần?","o":["5 cấu phần","3 cấu phần","9 cấu phần","7 cấu phần"],"a":3,"e":"Văn hóa có 7 cấu phần. Thiết chế truyền thống là các quy ước, quy tắc.","id":48},{"t":"b6","k":"mc","q":"Món quà nào phù hợp khi tặng người Ả Rập?","o":["Rượu","La bàn","Con chó","Trang sức vàng bạc"],"a":1,"e":"Nên tặng la bàn, cà phê. Không tặng chó, quà in hình động vật, dao kéo, trang sức vàng bạc, bia rượu.","id":49},{"t":"b3","k":"mc","q":"Khoảng cách công cộng (Public zone) là bao nhiêu?","o":["1,2 – 3,5 m","Dưới 0,45 m","0,45 – 1,2 m","Trên 3,5 m"],"a":3,"e":"Khoảng cách công cộng là trên 3,5 m, thường dùng khi diễn thuyết, phát biểu trước đám đông.","id":50},{"t":"b8","k":"tf","q":"Khi đưa ra ý kiến phản hồi, người gửi có thể xác nhận thông điệp rõ hơn.","a":true,"e":"Đúng. Phản hồi giúp hai bên kiểm chứng và làm rõ thông điệp.","id":51},{"t":"b1","k":"tf","q":"Giao tiếp là hoạt động tâm lý giữa người với người nhằm tạo dựng và duy trì mối quan hệ xã hội nhất định.","a":true,"e":"Đúng theo định nghĩa trong tài liệu.","id":52},{"t":"b6","k":"mc","q":"Món quà nào không nên tặng người Hàn Quốc?","o":["Giày dép","Đồ gốm sứ","Thịt bò","Mỹ phẩm"],"a":0,"e":"Không nên tặng giày dép, khăn tay, dao kéo, số 4. Nên tặng thịt bò, gốm sứ, mỹ phẩm, rượu, hoa tươi.","id":53},{"t":"b4","k":"tf","q":"Trọng danh dự gắn với năng lực giao tiếp đôi khi có thể dẫn đến bệnh sĩ diện.","a":true,"e":"Đúng. Lời nói tạo nên tiếng tăm hoặc tai tiếng, nên có thể sinh bệnh sĩ diện.","id":54},{"t":"b5","k":"tf","q":"Với phụ nữ Mỹ, cởi giày trước mặt người khác có thể bị hiểu là mang hàm ý khiêu gợi.","a":true,"e":"Đúng theo tài liệu: nam là bất lịch sự, nữ có hàm ý khiêu gợi.","id":55},{"t":"b2","k":"tf","q":"Người mang chủ nghĩa vị chủng thường đánh giá văn hóa khác theo chuẩn mực của chính cộng đồng mình.","a":true,"e":"Đúng. Đây là bản chất của chủ nghĩa vị chủng.","id":56},{"t":"b4","k":"mc","q":"“Yêu nhau yêu cả đường đi / Ghét nhau ghét cả tông ti họ hàng” nói đến đặc điểm nào?","o":["Lấy lợi ích vật chất làm nguyên tắc ứng xử","Lấy lý trí làm nguyên tắc ứng xử","Lấy tình cảm làm nguyên tắc ứng xử","Lấy pháp luật làm nguyên tắc ứng xử"],"a":2,"e":"Người Việt lấy tình cảm làm nguyên tắc ứng xử: yêu thì yêu cả những gì gắn với người ấy, ghét thì ghét lây.","id":57},{"t":"b5","k":"mc","q":"Tổng thống đầu tiên của Hoa Kỳ là ai?","o":["Thomas Jefferson","Lyndon B. Johnson","George Washington","Abraham Lincoln"],"a":2,"e":"George Washington là Tổng thống đầu tiên của Hoa Kỳ.","id":58},{"t":"b3","k":"mc","q":"Ấn tượng đầu tiên về người giao tiếp trực tiếp chủ yếu dựa vào yếu tố nào?","o":["Học vị, bằng cấp","Thu nhập, địa vị","Dáng điệu, cử chỉ, trang phục","Quê quán, dòng họ"],"a":2,"e":"Ấn tượng đầu tiên được hình thành từ dáng điệu, cử chỉ và trang phục.","id":59},{"t":"b6","k":"mc","q":"Người Hàn Quốc thường giới thiệu bản thân như thế nào?","o":["Tự giới thiệu chi tiết ngay khi gặp","Nhờ phiên dịch giới thiệu","Không có thói quen tự giới thiệu, thường nhờ người bạn đi cùng giới thiệu","Đưa ngay danh thiếp bằng một tay"],"a":2,"e":"Người Hàn thường nhờ người quen đi cùng giới thiệu thay vì tự giới thiệu.","id":60},{"t":"b5","k":"mc","q":"Cử chỉ giơ ngón tay giữa ở Mỹ mang ý nghĩa gì?","o":["Khiêu khích, tục tĩu","Đồng ý","Chúc may mắn","Chào hỏi thân thiện"],"a":0,"e":"Giơ ngón tay giữa là hành động khiêu khích, tục tĩu.","id":61},{"t":"b2","k":"tf","q":"Ngôn ngữ là rào cản ít quan trọng nhất khi giao tiếp trong môi trường đa văn hóa.","a":false,"e":"Sai. Ngôn ngữ là rào cản quan trọng nhất.","id":62},{"t":"b7","k":"mc","q":"Nguyên nhân chính gây khó khăn khi làm việc nhóm đa văn hóa là gì?","o":["Số lượng thành viên quá ít","Thiếu thiết bị văn phòng","Thời tiết","Rào cản ngôn ngữ, phi ngôn ngữ và rào cản khác biệt văn hóa"],"a":3,"e":"Nguyên nhân chính là rào cản ngôn ngữ và phi ngôn ngữ, cùng sự khác biệt về văn hóa.","id":63},{"t":"b6","k":"mc","q":"Ở Hàn Quốc, viết tên bằng mực đỏ có ý nghĩa gì?","o":["Chỉ dùng cho người chết nên là điều kiêng kỵ","Mang lại may mắn","Biểu thị sự trang trọng","Biểu thị tình yêu"],"a":0,"e":"Không dùng mực đỏ viết tên vì chỉ dùng cho người chết.","id":64},{"t":"b6","k":"tf","q":"Tặng quả đào cho người Trung Quốc mang ý nghĩa chúc trường thọ.","a":true,"e":"Đúng.","id":65},{"t":"b2","k":"tf","q":"Chỉ các quốc gia mới là chủ thể của quá trình toàn cầu hóa.","a":false,"e":"Sai. Chủ thể còn gồm doanh nghiệp, tập đoàn và các tổ chức phi chính phủ.","id":66},{"t":"b6","k":"mc","q":"Vì sao người Nhật dùng sự im lặng như một cách giao tiếp?","o":["Vì tin rằng nói ít tốt hơn nói nhiều, hạn chế làm mích lòng người khác","Vì họ muốn thể hiện sự tức giận","Vì họ không hiểu ngôn ngữ","Vì họ không biết nói gì"],"a":0,"e":"Người Nhật tin nói ít tốt hơn nói nhiều, im lặng giúp tránh mích lòng.","id":67},{"t":"b1","k":"mc","q":"Nhóm chức năng nào sau đây thuộc nhóm chức năng xã hội của giao tiếp?","o":["Chức năng điều khiển","Chức năng củng cố quan hệ","Chức năng thiết lập quan hệ","Chức năng nhận thức thế giới quan"],"a":0,"e":"Nhóm chức năng xã hội gồm: thông tin, tổ chức, phối hợp hành động; điều khiển; phê bình và tự phê bình.","id":68},{"t":"b1","k":"tf","q":"Giao tiếp trực tiếp là khi các đối tác gặp gỡ mặt đối mặt, bao gồm cả giao tiếp không lời như cử chỉ, nét mặt.","a":true,"e":"Đúng. Giao tiếp trực tiếp có thể quan sát cử chỉ, nét mặt của nhau.","id":69},{"t":"b6","k":"mc","q":"Trên quốc kỳ Trung Quốc, ngôi sao lớn tượng trưng cho điều gì?","o":["Cách mạng","Giai cấp tư sản dân tộc","Đảng Cộng sản Trung Quốc","Giai cấp nông dân"],"a":2,"e":"Sao lớn là Đảng Cộng sản, 4 sao nhỏ là 4 giai cấp: công, nông, trí thức, tư sản dân tộc. Nền đỏ tượng trưng cách mạng.","id":70},{"t":"b5","k":"tf","q":"Khi được mời đến nhà người Mỹ, nên mang theo quà.","a":true,"e":"Đúng. Món quà nên tặng như hoa hồng đỏ, bút, sách.","id":71},{"t":"b1","k":"mc","q":"Biểu tượng văn hóa là gì?","o":["Chỉ là những dấu hiệu do nhà nước áp đặt lên cộng đồng","Chỉ là biểu tượng ngôn từ trong văn học","Thực thể vật chất hoặc tinh thần có khả năng biểu hiện ý nghĩa rộng hơn hình thức cảm tính của nó, đặc trưng cho một nền văn hóa","Chỉ là đồ vật trang trí, không mang ý nghĩa gì thêm"],"a":2,"e":"Biểu tượng văn hóa có thể là ký hiệu, hình ảnh, động vật, thực vật, nghi lễ... được cộng đồng thừa nhận, tôn vinh và có ý nghĩa rộng hơn hình thức bên ngoài. Nó có quan hệ mật thiết với biểu tượng ngôn từ nhưng không chỉ là biểu tượng ngôn từ.","id":72},{"t":"b3","k":"tf","q":"Khoảng cách thân mật được dùng chủ yếu khi giao tiếp với đối tác kinh doanh lần đầu gặp mặt.","a":false,"e":"Sai. Khoảng cách thân mật dành cho người rất thân như cha mẹ, vợ chồng, con cái, anh chị em, người yêu.","id":73},{"t":"b4","k":"mc","q":"Thông qua lời chào và ngôn ngữ hình thể, người Việt thể hiện điều gì?","o":["Chỉ thể hiện sự lễ phép hình thức","Sự cạnh tranh giữa các bên","Tình cảm, tinh thần, thái độ và sự quan tâm lẫn nhau","Địa vị xã hội và tài sản"],"a":2,"e":"Lời chào và ngôn ngữ hình thể thể hiện tình cảm, tinh thần, thái độ, sự quan tâm lẫn nhau.","id":74},{"t":"b7","k":"mc","q":"“Comfort zone” (vòng tròn an toàn) là gì?","o":["Vùng thoải mái, quen thuộc, nơi chủ thể cảm thấy kiểm soát được tình huống và duy trì hiệu suất ổn định","Khu vực nghỉ ngơi trong văn phòng","Giai đoạn kết thúc dự án","Vùng nguy hiểm cần tránh"],"a":0,"e":"Comfort zone là vùng an toàn, thoải mái; thói quen chỉ quẩn quanh những gì quen thuộc.","id":75},{"t":"b1","k":"mc","q":"“Đa dạng văn hóa” dùng để chỉ điều gì?","o":["Sự đồng hóa các nền văn hóa thành một","Sự thống trị của một nền văn hóa","Sự biến mất của bản sắc dân tộc","Sự tồn tại của nhiều nền văn hóa"],"a":3,"e":"Đa dạng văn hóa là sự tồn tại của nhiều nền văn hóa. Đây là phương tiện hiệu quả để thúc đẩy hiểu biết lẫn nhau và chống định kiến.","id":76},{"t":"b5","k":"mc","q":"Điều nào sau đây là kiêng kỵ khi giao tiếp, ăn uống với người Pháp?","o":["Đổ muối trên bàn, để bánh mì úp ngược","Mang rượu vang khi được mời đến nhà","Tặng sách","Hôn má khi chào"],"a":0,"e":"Kiêng đổ muối trên bàn, để bánh mì úp ngược, và không tặng quà khi gặp mặt lần đầu.","id":77},{"t":"b4","k":"tf","q":"Người Việt lấy lý trí và pháp luật làm nguyên tắc ứng xử hàng đầu trong giao tiếp.","a":false,"e":"Sai. Người Việt lấy tình cảm làm nguyên tắc ứng xử.","id":78},{"t":"b1","k":"tf","q":"Theo Nicolas Journet, hiện tượng đa văn hóa chỉ mới xuất hiện trong thời đại toàn cầu hóa hiện nay.","a":false,"e":"Sai. Theo Journet, đa văn hóa là hiện tượng xã hội có từ thuở xa xưa, xuất hiện khi các nền văn hóa tiếp xúc và tiếp biến với nhau.","id":79},{"t":"b3","k":"mc","q":"Cận ngôn trong giao tiếp gồm những đặc tính nào?","o":["Màu sắc, hình ảnh, biểu tượng","Cao độ, cường độ, tốc độ, sự im lặng","Trang phục, kiểu tóc, phụ kiện","Ngôn ngữ cơ thể, vật thể, môi trường"],"a":1,"e":"Cận ngôn là các đặc tính ngôn thanh: cao độ, cường độ, tốc độ, im lặng. Ngoại ngôn mới gồm ngôn ngữ cơ thể, vật thể, môi trường.","id":80},{"t":"b2","k":"mc","q":"Toàn cầu hóa trải qua mấy giai đoạn?","o":["3 giai đoạn","2 giai đoạn","4 giai đoạn","5 giai đoạn"],"a":0,"e":"Theo tài liệu, toàn cầu hóa có 3 giai đoạn.","id":81},{"t":"b6","k":"mc","q":"Quốc hoa và quốc phục của thế giới Ả Rập theo tài liệu là gì?","o":["Hoa nhài; abaya, niqab","Hoa cúc; kimono","Hoa mẫu đơn; sườn xám","Hoa hồng; quần jean"],"a":0,"e":"Quốc hoa là hoa nhài; quốc phục là abaya, niqab.","id":82},{"t":"b3","k":"mc","q":"Vai trò của giao tiếp phi ngôn ngữ là gì?","o":["Chỉ có tác dụng trang trí cho cuộc nói chuyện","Chỉ dùng trong giao tiếp với người nước ngoài","Thay thế hoàn toàn ngôn ngữ nói","Truyền những thông điệp khó diễn đạt bằng lời và giúp đọc được thái độ, cảm nghĩ của đối tượng"],"a":3,"e":"Giao tiếp phi ngôn ngữ giúp truyền thông điệp khó nói thành lời và giúp đọc thái độ, cảm nghĩ người đối diện.","id":83},{"t":"b5","k":"mc","q":"Bánh LU nổi tiếng của Pháp có 4 góc tượng trưng cho điều gì?","o":["4 phương","4 bữa ăn trong ngày","4 châu lục","4 mùa"],"a":3,"e":"Bánh LU: 4 góc là 4 mùa, 52 khía là 52 tuần, 24 chấm tròn là 24 giờ, hàm ý “tất cả là thời gian để yêu”.","id":84},{"t":"b8","k":"mc","q":"Để tạo ra một thông điệp hiệu quả, bạn nên làm gì?","o":["Dùng tiếng lóng","Lựa chọn từ phù hợp, dễ hiểu","Dùng ngôn từ khó hiểu để tỏ ra uyên bác","Sử dụng nhiều biệt ngữ"],"a":1,"e":"Thông điệp hiệu quả dùng từ ngữ phù hợp, dễ hiểu với người nhận.","id":85},{"t":"b5","k":"mc","q":"Cách bắt tay của người Pháp như thế nào?","o":["Rất chặt và lắc mạnh","Không bao giờ bắt tay","Chặt và lâu","Nhanh và nhẹ"],"a":3,"e":"Người Pháp bắt tay nhanh và nhẹ.","id":86},{"t":"b1","k":"mc","q":"Cuộc đàm phán giữa hai hay nhiều phái đoàn (song phương, đa phương) là loại giao tiếp nào?","o":["Giao tiếp giữa cá nhân với cá nhân","Giao tiếp giữa cá nhân với nhóm","Giao tiếp không chính thức","Giao tiếp giữa nhóm với nhóm"],"a":3,"e":"Mỗi phái đoàn là một nhóm, nên đàm phán giữa các phái đoàn là giao tiếp giữa nhóm với nhóm.","id":87},{"t":"b7","k":"mc","q":"Dự án được định nghĩa như thế nào?","o":["Một cuộc họp định kỳ","Một bản báo cáo tài chính","Một công việc lặp lại hằng ngày không có điểm kết thúc","Tập hợp các hoạt động có liên quan, thực hiện trong thời gian, nhân lực và tài chính có giới hạn để đạt mục tiêu cụ thể"],"a":3,"e":"Dự án có thời gian, nguồn nhân lực và tài chính giới hạn, hướng tới mục tiêu cụ thể.","id":88},{"t":"b3","k":"mc","q":"Nhóm cử chỉ phổ biến nhất trong giao tiếp là gì?","o":["Cử chỉ giận dữ","Cử chỉ vô thức","Cử chỉ chào hỏi","Biểu trưng và trích dẫn"],"a":3,"e":"Theo tài liệu, cử chỉ phổ biến nhất là biểu trưng và trích dẫn.","id":89},{"t":"b6","k":"tf","q":"Nhận danh thiếp xong, người Nhật khuyên nên nhét ngay vào túi quần cho gọn.","a":false,"e":"Sai. Cần cất trân trọng vào ví hoặc túi áo, không nhét túi quần.","id":90},{"t":"b6","k":"mc","q":"Tặng mũ màu xanh lá cho người Trung Quốc mang hàm ý gì?","o":["Bị “cắm sừng”","Chúc bình an","Chúc trường thọ","Chúc may mắn"],"a":0,"e":"Mũ xanh lá hàm ý người nhận bị cắm sừng, nên kiêng tặng.","id":91},{"t":"b5","k":"tf","q":"Người Pháp thường bắt tay thật chặt và lâu để thể hiện sự nhiệt tình.","a":false,"e":"Sai. Người Pháp bắt tay nhanh và nhẹ.","id":92},{"t":"b6","k":"mc","q":"Khi đến nhà người Nhật chơi, điều nào sau đây KHÔNG nên làm?","o":["Tự ý mở tủ lạnh","Cảm ơn khi vào và khi ra","Quay mũi dép về phía trong phòng khi ra về","Cởi áo khoác trước khi vào"],"a":0,"e":"Không nên ở quá lâu (hơn 2 tiếng) lần đầu, không tự ý mở tủ lạnh, không mang dép vào phòng.","id":93},{"t":"b6","k":"mc","q":"Trong văn hóa Ả Rập – Hồi giáo, khoảng cách khi giao tiếp thể hiện điều gì?","o":["Đứng xa nhau thể hiện sự tôn trọng","Không bao giờ đứng gần người khác giới","Đứng hoặc ngồi gần nhau thể hiện sự thân thiện và tin cậy","Khoảng cách không có ý nghĩa"],"a":2,"e":"Người Ả Rập đứng/ngồi gần nhau để thể hiện thân thiện, tin cậy.","id":94},{"t":"b5","k":"tf","q":"Người Mỹ coi chính trị và tôn giáo là chủ đề tốt để bắt chuyện làm quen.","a":false,"e":"Sai. Chính trị, tôn giáo là những chủ đề nên tránh.","id":95},{"t":"b3","k":"mc","q":"Có bao nhiêu vùng khoảng cách trong giao tiếp?","o":["4 vùng","3 vùng","2 vùng","5 vùng"],"a":0,"e":"4 vùng: thân mật, cá nhân, xã hội, công cộng.","id":96},{"t":"b8","k":"mc","q":"Theo đề ôn, kỹ năng giao tiếp tốt quyết định khoảng bao nhiêu % thành công trong công việc và cuộc sống?","o":["50%","85%","20%","70%"],"a":1,"e":"Con số thường được trích dẫn là 85%. Đáp án này suy ra từ tài liệu phổ biến, file nguồn không ghi đáp án.","id":97},{"t":"b6","k":"tf","q":"Không nên in logo công ty lên quà tặng người Nhật.","a":true,"e":"Đúng.","id":98},{"t":"b2","k":"tf","q":"Trong giai đoạn “trăng mật” của sốc văn hóa, người ta cảm thấy khó chịu, bối rối và nhức nhối nhất.","a":false,"e":"Sai. Giai đoạn khó chịu nhất là giai đoạn “sốc văn hóa” (nhức nhối). Giai đoạn trăng mật là lúc còn hào hứng, tò mò.","id":99},{"t":"b2","k":"mc","q":"Biểu tượng của Hiệp hội các quốc gia Đông Nam Á (ASEAN) là gì?","o":["Con rồng 10 đầu","Hình tròn đỏ trên nền trắng","Bó lúa 10 nhánh màu vàng","Bó lúa 5 nhánh màu xanh"],"a":2,"e":"Biểu tượng ASEAN là bó lúa 10 nhánh màu vàng, đại diện 10 quốc gia thành viên.","id":100},{"t":"b8","k":"mc","q":"Khi giao tiếp xã giao với phụ nữ, ai là người có quyền chủ động bắt tay trước?","o":["Người đến sau","Phụ nữ","Nam giới","Người lớn tuổi hơn trong hai người"],"a":1,"e":"Theo phép xã giao, phụ nữ chủ động đưa tay trước. Đáp án suy ra từ quy tắc xã giao phổ biến.","id":101},{"t":"b4","k":"tf","q":"Trong bữa ăn, người Việt thường trao đổi về cuộc sống thường ngày và tránh nói chuyện tiền bạc.","a":true,"e":"Đúng.","id":102},{"t":"b4","k":"mc","q":"“Vòng vo tam quốc”, “Miếng trầu là đầu câu chuyện”, cân nhắc kỹ trước khi nói phản ánh đặc điểm nào?","o":["Tính cứng nhắc, hình thức","Tính thẳng thắn, nóng vội","Tính hiếu thắng","Tính tế nhị, ý tứ"],"a":3,"e":"Các cách nói này phản ánh sự tế nhị, ý tứ trong giao tiếp của người Việt.","id":103},{"t":"b3","k":"mc","q":"Khi sử dụng ánh mắt (nhãn giao) để giao tiếp hiệu quả, cần lưu ý điều gì?","o":["Đảo mắt liên tục để thể hiện sự linh hoạt","Nhìn thẳng tự nhiên, nhẹ nhàng, bao quát và mỉm cười","Liếc nhìn trộm để quan sát kín đáo","Nhìn chằm chằm để thể hiện sự tập trung"],"a":1,"e":"Cần nhìn tự nhiên, nhẹ nhàng, bao quát, mỉm cười. Không nhìn chằm chằm, không nhìn chế giễu, nhìn trộm hay đảo mắt.","id":104},{"t":"b5","k":"mc","q":"Tờ 2 đô la Mỹ (từ năm 1869) in hình vị Tổng thống nào?","o":["George Washington","Thomas Jefferson","Alexander Hamilton","Abraham Lincoln"],"a":1,"e":"Từ 1869 tờ 2 đô in Thomas Jefferson, Tổng thống thứ 3. Năm 1862 in Alexander Hamilton, Bộ trưởng Tài chính.","id":105},{"t":"b3","k":"tf","q":"Để thể hiện sự chú ý, nên nhìn chằm chằm vào đối tượng giao tiếp.","a":false,"e":"Sai. Nên nhìn thẳng một cách tự nhiên, nhẹ nhàng; không nhìn chằm chằm vì sẽ gây khó chịu.","id":106},{"t":"b5","k":"mc","q":"Sứ giả người Việt đầu tiên đến Mỹ là ai?","o":["Bùi Viện","Trần Trọng Khiêm","Lê Kim","Sỹ Hoàng"],"a":0,"e":"Bùi Viện là sứ giả người Việt đầu tiên đến Mỹ. Trần Trọng Khiêm (Lê Kim) là nhà báo người Việt đầu tiên ở Mỹ.","id":107},{"t":"b5","k":"mc","q":"Việc cởi giày trước mặt người khác khi đang nói chuyện ở Mỹ được xem là gì?","o":["Phép lịch sự thông thường","Thiếu tế nhị","Thể hiện sự chuyên nghiệp","Thể hiện sự tôn trọng"],"a":1,"e":"Cởi giày trước mặt người khác là thiếu tế nhị. Với nữ còn có thể bị hiểu là gợi ý khiêu gợi.","id":108},{"t":"b3","k":"tf","q":"Nhìn điện thoại hoặc đồng hồ khi đang nói chuyện là hành động lịch sự thể hiện bạn biết quý trọng thời gian.","a":false,"e":"Sai. Đó là tín hiệu không hứng thú và thiếu lịch sự.","id":109},{"t":"b3","k":"mc","q":"Khoảng cách xã hội (Social zone) nằm trong khoảng nào?","o":["0 – 0,45 m","1,2 – 3,5 m","Trên 3,5 m","0,45 – 1,2 m"],"a":1,"e":"Khoảng cách xã hội: 1,2 – 3,5 m.","id":110},{"t":"b6","k":"tf","q":"Với người Ả Rập, nên tránh hỏi vợ con của người khác nhưng có thể hỏi thăm sức khỏe chung của gia đình.","a":true,"e":"Đúng.","id":111},{"t":"b4","k":"tf","q":"Quà tặng cho phái đoàn nước ngoài thăm chính thức tại Việt Nam nên là hàng nhập khẩu cao cấp.","a":false,"e":"Sai. Quà phải do Việt Nam sản xuất và thể hiện bản sắc văn hóa dân tộc.","id":112},{"t":"b6","k":"mc","q":"Đặc trưng nổi bật trong văn hóa giao tiếp của người Nhật là gì?","o":["Thẳng thắn tranh luận","Ít coi trọng nghi lễ","Nhấn mạnh hòa hợp, tinh thần tập thể, tôn trọng thứ bậc","Đề cao cá nhân và cạnh tranh"],"a":2,"e":"Người Nhật coi trọng hòa hợp, tập thể, thứ bậc, và là quốc gia coi trọng nghi thức nhất trong các nước được nêu.","id":113},{"t":"b8","k":"mc","q":"Yếu tố nào sau đây KHÔNG phải là yếu tố trực tiếp quyết định thành công trong quá trình giao tiếp?","o":["Kỹ năng lắng nghe hiệu quả","Sự khéo léo trong xử lý tình huống giao tiếp","Địa vị xã hội","Thông điệp truyền tải rõ ràng"],"a":2,"e":"Ba yếu tố quyết định: thông điệp rõ ràng, lắng nghe hiệu quả, khéo léo xử lý tình huống. Địa vị xã hội không quyết định kết quả giao tiếp.","id":114},{"t":"b3","k":"mc","q":"Giao tiếp phi ngôn ngữ là gì?","o":["Giao tiếp chỉ bằng văn bản","Giao tiếp không dùng ngôn ngữ mà dùng điệu bộ, biểu cảm, cử chỉ, khoảng cách, ăn mặc, hình ảnh để truyền đạt thông tin","Giao tiếp qua điện thoại","Giao tiếp bằng tiếng nước ngoài"],"a":1,"e":"Giao tiếp phi ngôn ngữ truyền thông tin bằng các phương thức ngoài lời nói và chữ viết.","id":115},{"t":"b3","k":"tf","q":"Giao tiếp phi ngôn ngữ gồm điệu bộ, biểu cảm, cử chỉ cơ thể, khoảng cách, ăn mặc và hình ảnh.","a":true,"e":"Đúng theo định nghĩa.","id":116},{"t":"b6","k":"mc","q":"Quốc phục và quốc hoa của Nhật Bản là gì?","o":["Abaya và hoa nhài","Sườn xám và hoa mẫu đơn","Hanbok và hoa Mugung","Kimono và hoa cúc"],"a":3,"e":"Nhật Bản: quốc phục Kimono, quốc hoa là hoa cúc (cúc mâm xôi và chi phao đồng là biểu tượng hoàng gia).","id":117},{"t":"b5","k":"mc","q":"Khi tranh luận, người Pháp thường thể hiện thế nào?","o":["Nói vòng vo để giữ hòa khí","Im lặng, tránh phản đối","Thẳng thắn, ví dụ “Tôi không đồng ý”","Chỉ gật đầu cho qua"],"a":2,"e":"Người Pháp tranh luận thẳng thắn, sẵn sàng nói “Tôi không đồng ý”.","id":118},{"t":"b6","k":"mc","q":"Quốc hoa và quốc phục của Trung Quốc lần lượt là gì?","o":["Mẫu đơn và sườn xám","Hoa nhài và abaya","Hoa cúc và kimono","Mugung và hanbok"],"a":0,"e":"Trung Quốc: quốc hoa là mẫu đơn, quốc phục là sườn xám.","id":119},{"t":"b4","k":"mc","q":"Việc dùng nhiều danh từ chỉ quan hệ họ hàng (chú, bác, cô, dì, ngoại...) để xưng hô thể hiện đặc điểm gì?","o":["Thích phân biệt giai cấp","Muốn giữ khoảng cách với người lạ","Trọng tình cảm và tôn trọng","Thiếu từ ngữ để xưng hô"],"a":2,"e":"Dùng từ chỉ họ hàng để xưng hô thể hiện sự trọng tình cảm và tôn trọng, kéo gần quan hệ.","id":120},{"t":"b7","k":"mc","q":"Kỹ năng lắng nghe có 5 mức độ theo thứ tự nào?","o":["Giả vờ → Phớt lờ → Chọn lọc → Đồng cảm → Tập trung","Phớt lờ → Chọn lọc → Giả vờ → Tập trung → Đồng cảm","Chọn lọc → Phớt lờ → Giả vờ → Tập trung → Đồng cảm","Phớt lờ → Giả vờ → Chọn lọc → Tập trung → Đồng cảm"],"a":3,"e":"5 mức độ: phớt lờ, giả vờ, chọn lọc, tập trung (chú tâm), đồng cảm.","id":121},{"t":"b4","k":"mc","q":"Các triết lý, tín ngưỡng nào ảnh hưởng đến văn hóa giao tiếp của người Việt?","o":["Chỉ có Nho giáo","Âm dương, Tam tài, Ngũ hành, Phật giáo, Đạo giáo, Kitô giáo","Chỉ có Hồi giáo","Chỉ có Phật giáo"],"a":1,"e":"Văn hóa giao tiếp người Việt chịu ảnh hưởng của nhiều triết lý, tín ngưỡng như âm dương, tam tài, ngũ hành, Phật giáo, Đạo giáo, Kitô giáo.","id":122},{"t":"b6","k":"tf","q":"Phẫu thuật thẩm mỹ là chủ đề nên tránh khi nói chuyện với người Hàn Quốc.","a":true,"e":"Đúng.","id":123},{"t":"b1","k":"mc","q":"Trên cơ sở thu nhận thông tin, hai bên giao tiếp xây dựng và điều chỉnh hành vi mục tiêu. Kết quả cuối cùng là gì?","o":["Thắng thua trong tranh luận","Hiểu biết lẫn nhau","Thay đổi hoàn toàn quan điểm của đối tác","Giảm số lần giao tiếp"],"a":1,"e":"Sau khi thu nhận thông tin, hai bên xây dựng và điều chỉnh hành vi mục tiêu, dẫn tới hiểu biết lẫn nhau.","id":124},{"t":"b1","k":"mc","q":"Thiết lập, phát triển, củng cố mối quan hệ thuộc nhóm chức năng nào của hoạt động giao tiếp?","o":["Nhóm chức năng tâm lý","Nhóm chức năng xã hội","Chức năng điều khiển","Chức năng phê bình và tự phê bình"],"a":0,"e":"Thiết lập, phát triển, củng cố mối quan hệ là nhóm chức năng tâm lý. Các chức năng thông tin, tổ chức, điều khiển, phê bình thuộc nhóm chức năng xã hội.","id":125},{"t":"b2","k":"mc","q":"Công nghiệp văn hóa và du lịch mang lại lợi ích nào?","o":["Làm mất bản sắc văn hóa dân tộc","Hạn chế phát triển kinh tế","Làm giảm giao lưu quốc tế","Tạo ra công ăn việc làm và thu nhập"],"a":3,"e":"Công nghiệp văn hóa và du lịch tạo ra công ăn việc làm và thu nhập.","id":126},{"t":"b5","k":"mc","q":"Nhà thiết kế nào đã tặng áo dài cho phu nhân Tổng thống Obama?","o":["Bùi Viện","Sỹ Hoàng","Trần Trọng Khiêm","Lê Kim"],"a":1,"e":"Nhà thiết kế Sỹ Hoàng tặng áo dài cho phu nhân Tổng thống Obama.","id":127},{"t":"b4","k":"mc","q":"Câu “Lời nói chẳng mất tiền mua / Lựa lời mà nói cho vừa lòng nhau” khuyên điều gì?","o":["Nên nói thẳng, không cần quan tâm cảm xúc người nghe","Nên nói càng ít càng tốt","Luôn rèn luyện cách giao tiếp khéo léo, linh hoạt, lựa lời cho vừa lòng nhau","Lời nói không quan trọng bằng hành động"],"a":2,"e":"Câu ca dao đề cao giá trị của lời nói, khuyên rèn luyện cách giao tiếp, đề cao sự khéo léo, linh hoạt.","id":128},{"t":"b3","k":"mc","q":"Đang giao tiếp mà liên tục nhìn điện thoại hoặc đồng hồ là tín hiệu gì?","o":["Thể hiện sự chuyên nghiệp","Rất tập trung và tôn trọng đối tác","Không hứng thú với câu chuyện, hành động thiếu lịch sự","Muốn kéo dài cuộc nói chuyện"],"a":2,"e":"Hành động này cho thấy bạn không hứng thú và thiếu lịch sự.","id":129},{"t":"b5","k":"tf","q":"Lá quốc kỳ đầu tiên của Mỹ có 13 sọc và 13 ngôi sao.","a":true,"e":"Đúng. Hiện nay có 50 sao, vẫn giữ 13 sọc.","id":130},{"t":"b7","k":"mc","q":"Nhóm làm việc đa văn hóa có đặc điểm nào sau đây?","o":["Không cần ngôn ngữ chung","Như một xã hội thu nhỏ với đa sắc tộc, đa ngôn ngữ nhưng phải dùng ngôn ngữ chung","Mọi thành viên cùng văn hóa và ngôn ngữ","Mọi thành viên có cùng trình độ"],"a":1,"e":"Nhóm đa văn hóa như xã hội thu nhỏ, thành viên khác nhau về kiến thức, giáo dục, kinh nghiệm, tư duy nhưng phải dùng ngôn ngữ chung.","id":131},{"t":"b6","k":"mc","q":"Ở Nhật Bản, cách vẫy gọi ai đó đúng là gì?","o":["Huýt sáo gọi","Chỉ ngón tay về phía người đó","Để tay thẳng, vẫy lòng bàn tay hướng xuống","Giơ lòng bàn tay hướng lên và ngoắc ngón trỏ"],"a":2,"e":"Vẫy gọi với tay thẳng, lòng bàn tay hướng xuống.","id":132},{"t":"b8","k":"tf","q":"Lắng nghe và nghe thấy là hai khái niệm giống nhau.","a":false,"e":"Sai. Nghe thấy là phản xạ sinh lý, còn lắng nghe là hành động chủ động tiếp nhận và thấu hiểu thông điệp.","id":133},{"t":"b4","k":"mc","q":"Người Việt lựa chọn màu sắc trang phục trong giao tiếp quan trọng dựa theo yếu tố nào?","o":["Chỉ theo sở thích cá nhân","Luôn mặc một màu cố định","Chỉ theo mốt thời trang","Linh hoạt tùy bối cảnh thời gian, không gian và đối tượng giao tiếp"],"a":3,"e":"Việc chọn màu sắc trang phục linh hoạt theo thời gian, không gian và đối tượng giao tiếp.","id":134},{"t":"b6","k":"tf","q":"Người Nhật thường nhìn thẳng vào mắt đối phương để thể hiện sự chân thành.","a":false,"e":"Sai. Nhìn trực diện bị coi là khiếm nhã.","id":135},{"t":"b6","k":"mc","q":"Quy tắc sử dụng tay trong văn hóa Ả Rập là gì?","o":["Không dùng tay trái để trao nhận đồ vật hay lấy thức ăn","Không dùng tay phải để ăn","Dùng tay nào cũng được","Chỉ dùng tay trái để trao đồ"],"a":0,"e":"Không dùng tay trái để trao, nhận đồ vật hay lấy thức ăn, chỉ dùng tay phải hoặc cả hai tay.","id":136},{"t":"b6","k":"mc","q":"Giấy gói quà cho người Hàn Quốc nên chọn màu nào?","o":["Trắng và đen, viết mực đỏ","Xám, viết mực vàng","Đỏ và vàng (may mắn, bình an), viết mực xanh hoặc đen","Xanh lá, viết mực đỏ"],"a":2,"e":"Giấy đỏ, vàng tượng trưng may mắn, bình an; viết mực xanh hoặc đen.","id":137},{"t":"b5","k":"tf","q":"Mỹ là quốc gia tiên phong trong lĩnh vực thức ăn nhanh.","a":true,"e":"Đúng.","id":138},{"t":"b2","k":"mc","q":"Chủ nghĩa vị chủng là gì?","o":["Thái độ tôn trọng mọi nền văn hóa như nhau","Xu hướng học hỏi văn hóa nước ngoài","Chính sách bảo hộ hàng hóa trong nước","Khuynh hướng lấy quan điểm của cộng đồng, dân tộc mình làm thước đo để đánh giá các cộng đồng, dân tộc khác"],"a":3,"e":"Chủ nghĩa vị chủng là nhìn nhận, đánh giá người khác theo chuẩn mực của cộng đồng mình, và là một rào cản trong giao tiếp đa văn hóa.","id":139},{"t":"b3","k":"mc","q":"Khoảng cách cá nhân (Personal zone) nằm trong khoảng nào?","o":["1,2 – 3,5 m","0,45 – 1,2 m","Trên 3,5 m","0 – 0,45 m"],"a":1,"e":"Khoảng cách cá nhân: 0,45 – 1,2 m.","id":140},{"t":"b5","k":"mc","q":"Loài hoa nào nên kiêng tặng người Pháp?","o":["Hoa iris","Hoa tulip","Hoa cúc và các bó hoa trộn lẫn nhiều loại","Hoa hồng"],"a":2,"e":"Kiêng tặng hoa cúc và những bó hoa trộn lẫn. Nên tặng rượu vang, sách, hoa, bánh kẹo.","id":141},{"t":"b6","k":"mc","q":"Quy tắc nào sau đây ĐÚNG khi uống rượu cùng người Hàn Quốc?","o":["Từ chối ngay nếu không muốn uống","Không từ chối khi người lớn mời rượu, tránh tự rót rượu cho mình","Để miệng chai chạm miệng ly cho dễ rót","Luôn tự rót rượu cho mình"],"a":1,"e":"Tránh tự rót rượu; không từ chối khi người lớn mời; không để miệng chai chạm miệng ly (giống cúng người chết).","id":142},{"t":"b5","k":"mc","q":"Nét đặc trưng trong cách chào hỏi của người Pháp là gì?","o":["Nụ hôn má, thể hiện sự thân thiện, lịch thiệp","Bắt tay thật chặt và lâu","Cúi chào 45 độ","Chắp tay trước ngực"],"a":0,"e":"Người Pháp hôn má khi chào, kể cả giữa nam và nữ. Bắt tay thì nhanh và nhẹ.","id":143},{"t":"b5","k":"mc","q":"Quốc phục của Hoa Kỳ được tài liệu mô tả là gì?","o":["Sườn xám","Hanbok","Trang phục tự do (quần jean, áo sơ mi, áo phông)","Kimono"],"a":2,"e":"Người Mỹ không có quốc phục cố định, trang phục tự do như quần jean, sơ mi, áo phông.","id":144},{"t":"b8","k":"mc","q":"Giao tiếp không hiệu quả dẫn đến hậu quả chính nào?","o":["Xảy ra hiểu nhầm","Tăng tốc độ làm việc","Giảm chi phí","Mọi người đều đồng thuận"],"a":0,"e":"Hậu quả chính của giao tiếp không hiệu quả là hiểu nhầm.","id":145},{"t":"b5","k":"tf","q":"Khi gặp mặt người Pháp lần đầu, nên tặng quà ngay để tạo thiện cảm.","a":false,"e":"Sai. Người Pháp kiêng tặng quà khi gặp mặt lần đầu.","id":146},{"t":"b1","k":"mc","q":"Quá trình giao lưu và tiếp biến văn hóa giữa các quốc gia dựa trên cơ sở nào?","o":["Khép kín, hạn chế tiếp xúc với bên ngoài","Quan điểm bình đẳng, chủ động tiếp nhận, sáng tạo và thay đổi cho phù hợp","Sao chép nguyên vẹn văn hóa nước ngoài","Áp đặt văn hóa mạnh lên văn hóa yếu"],"a":1,"e":"Giao lưu, tiếp biến văn hóa dựa trên quan điểm bình đẳng, chủ động tiếp nhận, sáng tạo và thay đổi cho phù hợp.","id":147},{"t":"b2","k":"mc","q":"Trong hội nhập quốc tế, rào cản do khác biệt văn hóa quốc gia biểu hiện qua yếu tố nào?","o":["Giá cả, thuế quan, tỷ giá","Số lượng ngày lễ, ngày nghỉ","Diện tích, dân số, khí hậu","Tư duy, thói quen, ngôn ngữ"],"a":3,"e":"Khác biệt văn hóa thể hiện qua tư duy, thói quen và ngôn ngữ.","id":148},{"t":"b8","k":"mc","q":"Kỹ năng lắng nghe hiệu quả giúp bạn điều gì trong giao tiếp?","o":["Khiến người khác nghĩ rằng bạn đã hiểu","Gây ấn tượng nhờ kiến thức sâu rộng","Nói được nhiều hơn người đối diện","Thấu hiểu thông điệp một cách trọn vẹn"],"a":3,"e":"Lắng nghe hiệu quả giúp hiểu trọn vẹn thông điệp, không chỉ tạo ấn tượng bề ngoài.","id":149},{"t":"b7","k":"tf","q":"Giai đoạn đầu tiên của quá trình hình thành nhóm làm việc là “Sóng gió”.","a":false,"e":"Sai. Giai đoạn đầu là “Hình thành”, tiếp theo mới là “Sóng gió”.","id":150},{"t":"b6","k":"mc","q":"Chủ đề nào nên tránh khi nói chuyện với người Ả Rập?","o":["Công việc kinh doanh","Vợ con người khác, tôn giáo, chính trị, giá dầu lửa","Du lịch","Sức khỏe chung của gia đình"],"a":1,"e":"Tránh hỏi về vợ con người khác, tôn giáo, chính trị, giá dầu. Có thể hỏi thăm sức khỏe chung gia đình.","id":151},{"t":"b5","k":"tf","q":"Màu trắng trên quốc kỳ Pháp đại diện cho Hoàng gia; màu đỏ và xanh đại diện cho Paris/Cách mạng.","a":true,"e":"Đúng.","id":152},{"t":"b8","k":"mc","q":"Để truyền tải thông điệp hiệu quả khi giao tiếp trực tiếp, kênh nào chiếm vai trò quan trọng nhất?","o":["Địa điểm giao tiếp","Giọng nói","Nội dung thông điệp","Hình ảnh và cử chỉ"],"a":3,"e":"Theo quy tắc 7 – 38 – 55: nội dung lời nói 7%, giọng nói 38%, hình ảnh và cử chỉ 55%. Đáp án này suy ra từ lý thuyết phổ biến, file nguồn không ghi đáp án.","id":153},{"t":"b5","k":"mc","q":"Chủ đề nào nên tránh khi nói chuyện với người Pháp?","o":["Ẩm thực","Rượu vang","Nghệ thuật","Ngoại hình, tuổi tác"],"a":3,"e":"Nên tránh bàn về ngoại hình, tuổi tác. Người Pháp thích bàn về ẩm thực, rượu vang, nghệ thuật, triết học.","id":154},{"t":"b6","k":"mc","q":"Chủ đề nào nên bàn khi nói chuyện với người Trung Quốc?","o":["Các vùng tự trị","Tôn giáo","Văn hóa, thể thao","Chính trị"],"a":2,"e":"Nên bàn về văn hóa, thể thao; tránh chính trị, các vùng tự trị, tôn giáo, chuyện vợ chồng con cái.","id":155},{"t":"b8","k":"mc","q":"Cách tư duy nào luôn giúp bạn thành công hơn trong giao tiếp?","o":["Chỉ đơn giản hóa mọi vấn đề","Xem người khác sai ở đâu để trách","Chỉ nhìn vào điểm yếu của người khác","Luôn xem mình có thể học được gì từ người khác và giao tiếp thế nào để tốt hơn"],"a":3,"e":"Tư duy học hỏi và tự cải thiện giúp giao tiếp tốt hơn, khác với thói quen quy lỗi.","id":156},{"t":"b3","k":"tf","q":"Trong bàn họp đối kháng, trợ lý ngồi cạnh chủ tọa.","a":false,"e":"Sai. Chủ tọa ngồi giữa bàn, người tranh luận/đối tác ngồi đối diện, trợ lý ngồi đối diện với trợ lý của đối tác.","id":157},{"t":"b5","k":"tf","q":"Người Pháp coi trọng không gian riêng tư và yêu cuộc sống tinh tế.","a":true,"e":"Đúng.","id":158},{"t":"b7","k":"tf","q":"Dự án có thời gian, nguồn nhân lực và tài chính giới hạn để đạt được mục tiêu cụ thể.","a":true,"e":"Đúng.","id":159},{"t":"b7","k":"tf","q":"Rào cản ngôn ngữ và phi ngôn ngữ là nguyên nhân chính gây khó khăn khi làm việc nhóm đa văn hóa.","a":true,"e":"Đúng.","id":160},{"t":"b8","k":"mc","q":"Tư thế ngồi nào thể hiện bạn là người lắng nghe chuyên nghiệp?","o":["Mắt nhìn điện thoại, người ngả ra sau","Mắt nhìn thẳng, lưng tựa ghế, chân vắt chéo","Mắt nhìn xuống, hai tay khoanh trước ngực","Mắt nhìn thẳng, người hướng về phía trước, tay để trên bàn, đầu gật theo lời kể"],"a":3,"e":"Người nghe chuyên nghiệp nhìn thẳng, hướng người về phía trước, tay đặt trên bàn và gật đầu phản hồi.","id":161},{"t":"b5","k":"mc","q":"Sản phẩm nào do Pháp du nhập vào Việt Nam để thay thế áo yếm?","o":["Áo bà ba","Xu chiêng","Khăn mỏ quạ","Áo dài"],"a":1,"e":"Xu chiêng là sản phẩm Pháp du nhập, thay thế áo yếm.","id":162},{"t":"b6","k":"tf","q":"Khi đến nhà người Nhật lần đầu, nên ở chơi lâu hơn 2 tiếng để thể hiện sự thân thiết.","a":false,"e":"Sai. Không nên ở quá lâu (hơn 2 tiếng) trong lần đầu.","id":163},{"t":"b2","k":"mc","q":"Sốc văn hóa là gì?","o":["Sự lo lắng, ngạc nhiên, mất phương hướng, bối rối khi hoạt động trong một nền văn hóa hay môi trường xã hội hoàn toàn khác","Sự thay đổi thời tiết khi đi nước ngoài","Sự yêu thích tuyệt đối với một nền văn hóa mới","Sự tự hào về văn hóa dân tộc mình"],"a":0,"e":"Sốc văn hóa là lo lắng và các cảm xúc như ngạc nhiên, mất phương hướng, bối rối khi phải sống trong một nền văn hóa khác hẳn.","id":164},{"t":"b5","k":"mc","q":"Victor Hugo là tác giả của tác phẩm nào?","o":["Những người khốn khổ","Tiểu thư và chàng lang thang","Ba chàng lính ngự lâm","Bá tước Monte Cristo"],"a":0,"e":"Victor Hugo viết Những người khốn khổ (1862) và Thằng gù nhà thờ Đức Bà Paris.","id":165},{"t":"b6","k":"mc","q":"Thứ tự chào hỏi đúng trong văn hóa Trung Quốc là gì?","o":["Người trẻ nhất trước","Người tuổi cao hoặc địa vị cao nhất trước, sau đó người khác, cuối cùng là phụ nữ","Không có thứ tự","Phụ nữ trước, sau đó người lớn tuổi"],"a":1,"e":"Chào người tuổi cao hoặc địa vị cao nhất trước, sau đó đến người khác và cuối cùng là phụ nữ.","id":166},{"t":"b6","k":"mc","q":"Giấy gói quà tặng người Trung Quốc nên chọn màu nào?","o":["Đen","Trắng","Đỏ, vàng hoặc xanh lá","Xanh dương"],"a":2,"e":"Nên gói giấy đỏ, vàng hoặc xanh lá.","id":167},{"t":"b5","k":"mc","q":"Món quà nào nên tránh khi tặng người Mỹ?","o":["Bút","Hoa loa kèn (và những thứ liên quan số 13)","Hoa hồng đỏ","Sách"],"a":1,"e":"Không nên tặng số 13, hoa loa kèn, hoa lay ơn. Nên tặng hoa hồng đỏ, bút, sách.","id":168},{"t":"b2","k":"mc","q":"Ba vấn đề chính của toàn cầu hóa là gì?","o":["Chính trị, giáo dục, y tế","Kinh tế, chính trị, văn hóa","Văn hóa, thể thao, du lịch","Kinh tế, quân sự, tôn giáo"],"a":1,"e":"Toàn cầu hóa có 3 vấn đề chính: kinh tế, chính trị, văn hóa.","id":169},{"t":"b5","k":"mc","q":"Đặc trưng nổi bật của văn hóa Hoa Kỳ là gì?","o":["Cá nhân, tự lập, bình đẳng về cơ hội, thực dụng, đa dạng văn hóa tôn giáo","Coi trọng nghi lễ hơn hiệu quả","Khép kín, bảo thủ","Tập thể, thứ bậc nghiêm ngặt"],"a":0,"e":"Văn hóa Mỹ nhấn mạnh cá nhân, tự lập, bình đẳng (cơ hội, cạnh tranh cao), thực dụng và đa dạng văn hóa tôn giáo.","id":170},{"t":"b5","k":"mc","q":"Động vật biểu tượng của nước Pháp là gì?","o":["Hổ Hodori","Đại bàng trắng đầu hói","Chim trĩ xanh","Gà trống Gô-loa (Gaulois)"],"a":3,"e":"Biểu tượng động vật của Pháp là gà trống Gô-loa.","id":171},{"t":"b5","k":"mc","q":"Động vật biểu tượng của Hoa Kỳ là gì?","o":["Hổ","Đại bàng trắng đầu hói","Gấu nâu","Gà trống Gô-loa"],"a":1,"e":"Biểu tượng động vật của Mỹ là đại bàng trắng đầu hói.","id":172},{"t":"b5","k":"mc","q":"Quốc hoa của Hoa Kỳ là hoa gì?","o":["Hoa iris (diên vĩ)","Hoa mẫu đơn","Hoa hồng","Hoa cúc"],"a":2,"e":"Hoa hồng được công nhận là quốc hoa của Mỹ. Iris là hoa của Pháp, mẫu đơn là hoa của Trung Quốc.","id":173},{"t":"b1","k":"mc","q":"Trường hợp nào sau đây là giao tiếp gián tiếp?","o":["Thầy giáo giảng bài trực tiếp tại lớp","Nhân viên trao đổi công việc với đối tác qua email hoặc Viber","Hai người bạn trò chuyện mặt đối mặt ở quán cà phê","Giám đốc họp trực tiếp với phòng ban"],"a":1,"e":"Giao tiếp gián tiếp là giao tiếp qua phương tiện như điện thoại, email, mạng xã hội. Các tình huống còn lại gặp mặt trực tiếp.","id":174},{"t":"b4","k":"mc","q":"“Một miếng giữa làng bằng một sàng xó bếp” thể hiện đặc điểm nào?","o":["Trọng quyền lực","Trọng sự yên tĩnh","Trọng danh dự","Trọng tiền bạc"],"a":2,"e":"Câu tục ngữ thể hiện trọng danh dự. Danh dự gắn với lời nói và năng lực giao tiếp, cái tốt có thể thành tiếng thơm, cái xấu thành tai tiếng, và có thể dẫn đến bệnh sĩ diện.","id":175},{"t":"b6","k":"mc","q":"Tặng đồng hồ cho người Trung Quốc bị kiêng vì mang ý nghĩa gì?","o":["Kết thúc","Trường thọ","Giàu có","Bình an"],"a":0,"e":"Đồng hồ (tặng chung) gợi ý nghĩa kết thúc. Quả lê gợi sự rời đi, giày gợi tai họa.","id":176},{"t":"b8","k":"mc","q":"Hình thức giao tiếp nào sau đây thường KHÔNG được sử dụng trong giao tiếp công việc nơi công sở hiện nay?","o":["Giao tiếp bằng fax","Giao tiếp qua email","Giao tiếp trực tiếp","Giao tiếp điện thoại"],"a":0,"e":"Điện thoại, email, giao tiếp trực tiếp và văn bản vẫn phổ biến. Fax ít được dùng.","id":177},{"t":"b2","k":"mc","q":"Môi trường làm việc đa văn hóa là môi trường như thế nào?","o":["Chỉ gồm các nhân viên cùng độ tuổi","Mọi nhân viên có cùng văn hóa và sở thích","Chỉ làm việc với khách hàng trong nước","Nhân viên và khách hàng có nhu cầu, sở thích, văn hóa khác nhau"],"a":3,"e":"Môi trường làm việc đa văn hóa là nơi nhân viên, khách hàng có nhu cầu, sở thích, văn hóa khác nhau.","id":178},{"t":"b5","k":"mc","q":"Quốc kỳ Pháp có những màu nào?","o":["Xanh dương – Vàng – Trắng","Trắng – Đen – Đỏ","Đỏ – Vàng – Xanh lá","Xanh dương – Trắng – Đỏ"],"a":3,"e":"Quốc kỳ Pháp ba màu xanh dương, trắng, đỏ. Đỏ và xanh đại diện cho Paris/Cách mạng, trắng đại diện cho Hoàng gia.","id":179},{"t":"b6","k":"tf","q":"Nam và nữ nơi công cộng ở các nước Ả Rập cần giữ khoảng cách riêng, phụ nữ mặc kín đáo.","a":true,"e":"Đúng theo tài liệu.","id":180},{"t":"b4","k":"mc","q":"“Một chào, hai dạ, ba thưa” nhắc nhở người Việt khi giao tiếp với đối tượng nào?","o":["Bạn bè đồng trang lứa","Ông bà, thầy cô, người lớn tuổi","Người nhỏ tuổi hơn","Đối tác nước ngoài"],"a":1,"e":"Câu này nhắc nhở lễ độ khi giao tiếp với ông bà, thầy cô, người lớn tuổi.","id":181},{"t":"b5","k":"tf","q":"Người Pháp tự hào về các sản phẩm cao cấp như thời trang và mỹ phẩm của nước mình.","a":true,"e":"Đúng.","id":182},{"t":"b8","k":"mc","q":"Ba bí quyết giúp bạn được mọi người yêu mến trong cuộc sống và công việc là gì?","o":["Luôn tươi cười, học cách khen ngợi, lắng nghe","Đặt câu hỏi, giúp đỡ nhiệt tình, phê bình khi có sai sót","Góp ý thẳng thắn, lắng nghe và tôn trọng","Im lặng, nhường nhịn, tránh tiếp xúc"],"a":0,"e":"Tươi cười, khen ngợi và lắng nghe là ba bí quyết quen thuộc để được yêu mến.","id":183},{"t":"b2","k":"mc","q":"Toàn cầu hóa là quá trình xã hội nhằm điều gì?","o":["Tách biệt các quốc gia để bảo vệ bản sắc","Xóa bỏ hoàn toàn biên giới lãnh thổ","Chỉ thúc đẩy trao đổi hàng hóa giữa các nước lớn","Rút ngắn khoảng cách giữa các quốc gia về kinh tế, chính trị, văn hóa, an ninh... tạo ra sự tương liên, tương thuộc toàn cầu"],"a":3,"e":"Toàn cầu hóa rút ngắn khoảng cách giữa các quốc gia, tạo điều kiện mới của sự tương liên, tương thuộc và trao đổi toàn cầu.","id":184},{"t":"b4","k":"tf","q":"Người Việt ít coi trọng lời chào và ngôn ngữ hình thể trong giao tiếp.","a":false,"e":"Sai. Lời chào và ngôn ngữ hình thể được dùng để thể hiện tình cảm, thái độ, sự quan tâm.","id":185},{"t":"b1","k":"tf","q":"Theo Nguyễn Vũ Hảo, giao tiếp liên văn hóa không phải là hiện tượng mới mẻ mà đã trải qua hàng ngàn năm lịch sử.","a":true,"e":"Đúng. Giao tiếp liên văn hóa gắn liền với số phận của các dân tộc, cộng đồng trên thế giới qua hàng ngàn năm.","id":186},{"t":"b6","k":"mc","q":"Chủ đề nào nên tránh khi nói chuyện với người Nhật?","o":["Thời tiết","Công việc","Văn hóa truyền thống","Hỏi tuổi, tiền lương"],"a":3,"e":"Nên tránh hỏi tuổi và tiền lương.","id":187},{"t":"b8","k":"mc","q":"Tại sao khi giao tiếp bạn nên chú ý ngôn ngữ hành vi và biểu hiện của cơ thể?","o":["Vì rất ít thông điệp được truyền qua hành vi","Vì chỉ có lời nói mới đáng tin","Vì cử chỉ và hành vi truyền đạt những thông điệp quan trọng","Vì ngôn ngữ hành vi dễ hiểu nên có thể bỏ qua"],"a":2,"e":"Cử chỉ, hành vi truyền đạt nhiều thông điệp quan trọng, nhất là cảm xúc và thái độ.","id":188},{"t":"b5","k":"mc","q":"Ở Mỹ, mức tiền tip thường dao động thế nào?","o":["Không bao giờ boa","Dưới 1%","Khoảng 10%, 15% đến 20%","Khoảng 30–40%"],"a":2,"e":"Người dân Mỹ thường tip từ 10%, 15% đến 20%.","id":189},{"t":"b5","k":"mc","q":"Quốc kỳ Mỹ hiện nay có bao nhiêu ngôi sao và bao nhiêu sọc?","o":["13 sao và 13 sọc","50 sao và 13 sọc","13 sao và 50 sọc","50 sao và 50 sọc"],"a":1,"e":"50 ngôi sao tượng trưng 50 bang trên nền xanh, 13 sọc ngang (6 trắng, 7 đỏ) tượng trưng 13 tiểu bang đầu tiên.","id":190},{"t":"b4","k":"tf","q":"Việc xưng hô bằng các danh từ chỉ quan hệ họ hàng cho thấy người Việt trọng tình cảm.","a":true,"e":"Đúng.","id":191},{"t":"b3","k":"tf","q":"Trong thương lượng, khoanh tay trước ngực có nguy cơ khiến người đối diện cho rằng bạn bảo thủ, không cởi mở.","a":true,"e":"Đúng. Nên mở rộng vòng tay để mời mọi người thảo luận.","id":192},{"t":"b5","k":"mc","q":"Chủ đề nào sau đây nên tránh khi nói chuyện với người Mỹ?","o":["Thu nhập cá nhân, lương bổng","Thể thao","Du lịch","Sở thích cá nhân"],"a":0,"e":"Nên tránh chính trị, tôn giáo, phụ nữ, tình dục, tuổi tác, thu nhập cá nhân/lương bổng.","id":193},{"t":"b3","k":"mc","q":"Ngoại ngôn trong giao tiếp phi ngôn ngữ gồm những gì?","o":["Chỉ gồm lời nói","Chỉ gồm chữ viết","Cao độ, cường độ, tốc độ giọng nói","Ngôn ngữ cơ thể, vật thể, môi trường"],"a":3,"e":"Ngoại ngôn gồm ngôn ngữ cơ thể, vật thể, môi trường.","id":194},{"t":"b4","k":"mc","q":"Chủ đề nào người Việt thường tránh nhắc đến trong bữa ăn?","o":["Chuyện gia đình","Tiền bạc","Chuyện thời tiết, mùa màng","Cuộc sống thường ngày"],"a":1,"e":"Trong bữa ăn, người Việt thường trao đổi chuyện cuộc sống thường ngày và tránh nói chuyện tiền bạc.","id":195},{"t":"b6","k":"mc","q":"Trên quốc kỳ Hàn Quốc, nền trắng tượng trưng cho điều gì?","o":["Cách mạng","Mặt trời mọc","Sự thuần khiết","Thánh chiến"],"a":2,"e":"Nền trắng thuần khiết, thái cực đỏ (dương) và xanh dương (âm), 4 quẻ bát quái đen thể hiện phát triển tuần hoàn.","id":196},{"t":"b7","k":"tf","q":"Lắng nghe chọn lọc là mức độ cao hơn lắng nghe tập trung.","a":false,"e":"Sai. Thứ tự tăng dần: phớt lờ, giả vờ, chọn lọc, tập trung, đồng cảm.","id":197},{"t":"b6","k":"mc","q":"Khi nào mới nên gọi tên riêng của người Hàn Quốc?","o":["Ngay khi gặp lần đầu","Bất cứ khi nào","Khi mối quan hệ đã thân quen và được đối phương cho phép hoặc đề nghị","Khi họ lớn tuổi hơn mình"],"a":2,"e":"Chỉ gọi tên khi đã thân và được cho phép. Người Hàn dùng kính ngữ để thể hiện sự tôn trọng.","id":198},{"t":"b1","k":"mc","q":"Hoạt động giao tiếp có tất cả bao nhiêu chức năng?","o":["7 chức năng","12 chức năng","5 chức năng","9 chức năng"],"a":3,"e":"Theo tài liệu, hoạt động giao tiếp có 9 chức năng.","id":199},{"t":"b5","k":"tf","q":"Ngày 4 tháng 7 là ngày diễn ra Lễ Tạ ơn của người Mỹ.","a":false,"e":"Sai. Lễ Tạ ơn diễn ra vào thứ Năm lần thứ tư của tháng 11.","id":200},{"t":"b2","k":"mc","q":"Chủ thể của quá trình toàn cầu hóa gồm những ai?","o":["Chỉ các tập đoàn đa quốc gia","Chỉ các quốc gia","Các quốc gia, doanh nghiệp/tập đoàn, tổ chức phi chính phủ","Chỉ các tổ chức tôn giáo"],"a":2,"e":"Chủ thể gồm các quốc gia, các doanh nghiệp (tập đoàn) và các tổ chức phi chính phủ.","id":201},{"t":"b4","k":"mc","q":"Cơ sở văn hóa hình thành đặc điểm ngôn ngữ trong giao tiếp của người Việt là gì?","o":["Văn hóa thương mại hàng hải","Văn hóa nông nghiệp lúa nước (lúa và nước)","Văn hóa du mục","Văn hóa công nghiệp hiện đại"],"a":1,"e":"Đặc điểm giao tiếp của người Việt bắt nguồn từ văn hóa nông nghiệp lúa nước.","id":202},{"t":"b2","k":"mc","q":"Ai là người đưa ra khái niệm “sốc văn hóa” vào năm 1954?","o":["Nicolas Journet","Geert Hofstede","Nguyễn Vũ Hảo","Kalvero Oberg"],"a":3,"e":"Khái niệm sốc văn hóa do Kalvero Oberg đưa ra năm 1954.","id":203},{"t":"b1","k":"tf","q":"Biểu tượng văn hóa luôn có mối quan hệ mật thiết với biểu tượng ngôn từ trong văn học.","a":true,"e":"Đúng theo tài liệu.","id":204},{"t":"b6","k":"mc","q":"Trong văn hóa giao tiếp Nhật Bản, việc nhìn trực diện vào mắt đối phương được xem là gì?","o":["Thể hiện sự tôn trọng","Chân thành, tự tin","Phép lịch sự tối thiểu","Khiếm nhã, bất lịch sự"],"a":3,"e":"Người Nhật thường nhìn lệch hoặc cúi nhẹ đầu, tránh nhìn trực diện.","id":205},{"t":"b1","k":"mc","q":"“Hoạt động xác lập, vận hành các mối quan hệ giữa con người với con người nhằm thoả mãn những nhu cầu nhất định” là nói đến khái niệm nào?","o":["Toàn cầu hóa","Đa văn hóa","Sốc văn hóa","Giao tiếp"],"a":3,"e":"Đây là định nghĩa về giao tiếp: hoạt động xác lập và vận hành quan hệ giữa người với người để thoả mãn những nhu cầu nhất định.","id":206},{"t":"b3","k":"mc","q":"Kiểu vị trí “đối kháng” trong giao tiếp là kiểu như thế nào?","o":["Có chiếc bàn ngăn giữa và hai bên ngồi đối mặt nhau, ví dụ phỏng vấn, thi vấn đáp","Hai người ngồi cạnh nhau, cùng nhìn về một hướng","Một người đứng, một người ngồi ở xa","Mọi người ngồi quây tròn không có bàn"],"a":0,"e":"Kiểu đối kháng: bàn ngăn giữa, ngồi đối mặt (phỏng vấn, thi vấn đáp...).","id":207},{"t":"b5","k":"tf","q":"Người Mỹ có phong thái thoải mái, không dè dặt và không đặt nặng lễ nghi.","a":true,"e":"Đúng.","id":208},{"t":"b6","k":"mc","q":"Trong bữa ăn của người Trung Quốc, điều nào là đúng?","o":["Mời người lớn tuổi hoặc địa vị cao trước, không dùng đũa chỉ chỏ","Chỉ cần ăn, không cần bắt chuyện","Dùng đũa chỉ vào món để gọi","Mời người trẻ tuổi trước"],"a":0,"e":"Bữa ăn chung không chỉ ăn mà cần bắt chuyện; mời người lớn tuổi hoặc địa vị cao trước, không dùng đũa chỉ chỏ.","id":209},{"t":"b6","k":"tf","q":"Tặng rượu bia cho đối tác Ả Rập trong kinh doanh là hành động xúc phạm.","a":true,"e":"Đúng.","id":210},{"t":"b6","k":"mc","q":"Món nào là cấm kỵ tuyệt đối trong ẩm thực Hồi giáo?","o":["Thịt heo","Thịt gà","Cà phê","Thịt bò"],"a":0,"e":"Thịt heo và bia rượu là cấm kỵ tuyệt đối.","id":211},{"t":"b5","k":"mc","q":"Công trình kiến trúc tôn giáo của Pháp tại TP.HCM là công trình nào?","o":["Dinh Độc Lập","Bưu điện Thành phố","Chợ Bến Thành","Nhà thờ Đức Bà"],"a":3,"e":"Nhà thờ Đức Bà là công trình kiến trúc tôn giáo của Pháp tại TP.HCM.","id":212},{"t":"b6","k":"mc","q":"Về lịch làm việc với đối tác Ả Rập, điều nào đúng?","o":["Họ không quan tâm đến giờ giấc","Cuộc gặp luôn kết thúc đúng giờ","Nên hẹn đúng vào dịp lễ thánh","Họ đòi hỏi đối tác đến đúng giờ, nhưng có thể tùy hứng kéo dài hoặc kết thúc cuộc gặp; tránh dịp lễ thánh"],"a":3,"e":"Cần đến đúng giờ, nhưng thời lượng cuộc gặp có thể linh hoạt theo hứng. Nên tránh dịp lễ thánh.","id":213},{"t":"b6","k":"tf","q":"Ở thế giới Ả Rập, có thể dùng tay trái để trao và nhận đồ vật.","a":false,"e":"Sai. Không dùng tay trái, chỉ dùng tay phải hoặc cả hai tay.","id":214},{"t":"b6","k":"mc","q":"Trên quốc kỳ Ả Rập Xê Út, màu xanh nền tượng trưng cho điều gì?","o":["Cách mạng","Sự thuần khiết của tuyết","Màu truyền thống của đạo Hồi","Mặt trời mọc"],"a":2,"e":"Nền xanh là màu truyền thống của đạo Hồi, chữ trắng là lời tuyên thệ, thanh kiếm trắng tượng trưng thánh chiến và tự vệ.","id":215},{"t":"b6","k":"mc","q":"Cách bắt tay phù hợp khi giao tiếp với người Trung Quốc là gì?","o":["Ôm hôn má","Bắt thật chặt, lắc mạnh","Chỉ cúi chào, không bao giờ bắt tay","Nhẹ nhàng, hơi lỏng, không bắt chặt"],"a":3,"e":"Người Trung Quốc bắt tay nhẹ nhàng, hơi lỏng.","id":216},{"t":"b6","k":"mc","q":"Món quà nào sau đây NÊN tặng người Trung Quốc?","o":["Quả đào (tượng trưng trường thọ)","Đồng hồ","Quả lê","Khăn tay"],"a":0,"e":"Quả đào tượng trưng trường thọ, táo là bình an. Đồng hồ (kết thúc), lê (rời đi), khăn tay là điều kiêng.","id":217},{"t":"b6","k":"tf","q":"Người Ả Rập thích đứng xa nhau khi giao tiếp để thể hiện sự tôn trọng.","a":false,"e":"Sai. Họ đứng hoặc ngồi gần nhau để thể hiện thân thiện và tin cậy.","id":218},{"t":"b5","k":"mc","q":"Sự kiện nào sau đây KHÔNG phải là lễ hội của Mỹ?","o":["Ngày Martin Luther King","Lễ hội rượu vang (Wine festival)","Ngày Cựu chiến binh (Veterans Day)","Ngày Columbus"],"a":1,"e":"Các ngày lễ Mỹ gồm Martin Luther King, Columbus, Cựu chiến binh. Lễ hội rượu vang không nằm trong danh sách.","id":219},{"t":"b6","k":"mc","q":"Vì sao người Trung Quốc hạn chế từ chối thẳng lời mời mà nói khéo như “Để tôi xem xét”?","o":["Vì họ không hiểu lời mời","Để người mời thấy mình được tôn trọng","Vì họ thích nói dối","Vì họ muốn trì hoãn để thương lượng giá"],"a":1,"e":"Từ chối khéo giúp người mời cảm thấy được tôn trọng, giữ thể diện cho cả hai bên.","id":220},{"t":"b6","k":"mc","q":"Người Nhật có mấy kiểu cúi chào theo góc, và các góc là bao nhiêu?","o":["3 kiểu: 15°, 30°, 45°","4 kiểu: 15°, 30°, 45°, 90°","1 kiểu duy nhất: 45°","2 kiểu: 30°, 90°"],"a":0,"e":"3 kiểu cúi chào theo quy luật người dưới chào người trên: 15°, 30°, 45°.","id":221},{"t":"b6","k":"tf","q":"Số 4 và vật nhọn là những thứ nên tránh khi chọn quà tặng người Trung Quốc.","a":true,"e":"Đúng theo danh sách kiêng tặng.","id":222},{"t":"b3","k":"mc","q":"Khoảng cách dùng khi tiếp xúc với cha mẹ, vợ chồng, con cái, anh chị em, người yêu là khoảng cách nào?","o":["Khoảng cách cá nhân","Khoảng cách xã hội","Khoảng cách công cộng","Khoảng cách thân mật"],"a":3,"e":"Khoảng cách thân mật (khoảng 0 – 0,45 m) dành cho người thân thiết nhất.","id":223},{"t":"b2","k":"mc","q":"Động lực chính của quá trình toàn cầu hóa là gì?","o":["Nông nghiệp truyền thống","Chiến tranh và xung đột","Tôn giáo và tín ngưỡng","Công nghiệp hóa và công nghệ thông tin"],"a":3,"e":"Công nghiệp hóa và công nghệ thông tin là động lực chính thúc đẩy toàn cầu hóa.","id":224},{"t":"b8","k":"mc","q":"Quy trình nào mô tả hiệu quả nhất cách giải quyết xung đột giữa hai đồng nghiệp?","o":["Đặt câu hỏi → Đưa ra giải pháp → Cảm ơn","Đưa ra giải pháp → Lắng nghe → Đặt câu hỏi","Lắng nghe → Đặt câu hỏi thu thập thông tin → Đưa ra giải pháp","Phê bình → Lắng nghe → Cảm ơn"],"a":2,"e":"Cần lắng nghe và thu thập đủ thông tin trước khi đưa ra giải pháp.","id":225},{"t":"b6","k":"mc","q":"Điều nào sau đây nên tránh khi tặng quà cho người Nhật?","o":["Thiệp hình bươm bướm, cá koi, rùa","Gói quà màu trắng","Dùng mực xanh lá, trắng hoặc tím","Gói màu đỏ, bộ quà có số 4 hoặc 9, in logo công ty"],"a":3,"e":"Nên gói quà màu trắng, thiệp hình bươm bướm, cá koi, rùa. Tránh màu đỏ, số 4 hoặc 9, không in logo công ty.","id":226},{"t":"b5","k":"mc","q":"Khi du lịch Việt Nam, người Pháp thường thích điều gì?","o":["Chỉ mua sắm hàng hiệu","Nghỉ ngơi, tìm hiểu tri thức, di tích lịch sử, kiến trúc nghệ thuật, ẩm thực và di sản dân gian","Chỉ tham dự hội nghị","Chỉ tham gia thể thao mạo hiểm"],"a":1,"e":"Người Pháp thích nghỉ ngơi, tìm hiểu tri thức, di tích, kiến trúc, ẩm thực, di sản như tuồng, chèo, múa rối.","id":227},{"t":"b5","k":"mc","q":"Tiệc đứng (buffet) xuất hiện sớm ở quốc gia nào?","o":["Nhật Bản","Mỹ","Pháp","Trung Quốc"],"a":2,"e":"Tiệc buffet xuất hiện sớm ở Pháp.","id":228},{"t":"b4","k":"mc","q":"Tín ngưỡng hài hòa trong văn hóa giao tiếp người Việt bắt nguồn từ triết lý nào?","o":["Pháp gia","Chủ nghĩa cá nhân","Âm dương","Nho giáo"],"a":2,"e":"Tín ngưỡng hài hòa bắt nguồn từ triết lý âm dương, thể hiện qua truyện trầu cau, ông Tơ bà Nguyệt, con Rồng cháu Tiên...","id":229},{"t":"b2","k":"mc","q":"Thứ tự đúng 4 giai đoạn của sốc văn hóa là gì?","o":["Trăng mật → Điều chỉnh → Sốc văn hóa → Hòa hợp","Sốc văn hóa → Trăng mật → Điều chỉnh → Hòa hợp","Trăng mật → Sốc văn hóa → Điều chỉnh → Hòa hợp","Hòa hợp → Điều chỉnh → Sốc văn hóa → Trăng mật"],"a":2,"e":"4 giai đoạn: Trăng mật, Sốc văn hóa (nhức nhối), Điều chỉnh (khôi phục), Hòa hợp (cân bằng).","id":230}]};
+(function(){
+'use strict';
+const TOPICS = DATA.topics, BANK = DATA.questions;
+const TOPIC = Object.fromEntries(TOPICS.map((t,i)=>[t.id,{...t,idx:i}]));
+const LETTERS = ['A','B','C','D'];
+const $app = document.getElementById('app');
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const ICON_OK = '<svg class="mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_NO = '<svg class="mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const ICON_BOX = '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const fmtTime = s => { const m=Math.floor(s/60), r=s%60; return m+':'+String(r).padStart(2,'0'); };
+
+/* ── Cấu hình ── */
+const defaults = {topics:TOPICS.map(t=>t.id), kind:'all', count:20, mode:'practice', shuffle:true};
+let cfg = Object.assign({}, defaults, LS.get('gt-cfg')||{});
+cfg.topics = (cfg.topics||[]).filter(id=>TOPIC[id]);
+if(!cfg.topics.length) cfg.topics = defaults.topics.slice();
+
+const poolFor = c => BANK.filter(q => c.topics.includes(q.t) && (c.kind==='all' || q.k===c.kind));
+
+/* ── Phiên làm bài ── */
+let S = null, timerId = null;
+
+function makeItem(q, doShuffle){
+  const perm = q.k==='mc' ? (doShuffle ? shuffle([0,1,2,3]) : [0,1,2,3]) : null;
+  return {q, perm, picked:null};
+}
+const opts = it => it.perm.map(k => it.q.o[k]);
+const correctIdx = it => it.perm.indexOf(it.q.a);
+const answered = it => it.picked !== null;
+const isRight = it => answered(it) && (it.q.k==='mc' ? it.picked===correctIdx(it) : it.picked===it.q.a);
+
+function launch(questions, mode, doShuffle, fresh){
+  let qs = questions.slice();
+  if(doShuffle) qs = shuffle(qs); else qs.sort((a,b)=>TOPIC[a.t].idx-TOPIC[b.t].idx || a.id-b.id);
+  S = {items: qs.map(q=>makeItem(q, doShuffle)), i:0, mode, t0:Date.now(), elapsed:0, confirm:null, done:false};
+  stopTimer();
+  timerId = setInterval(()=>{ if(S && !S.done){ S.elapsed = Math.floor((Date.now()-S.t0)/1000); const el=document.getElementById('timer'); if(el) el.textContent = fmtTime(S.elapsed); } }, 1000);
+  renderQuiz(); window.scrollTo(0,0);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+
+function startFromConfig(){
+  const pool = poolFor(cfg);
+  if(!pool.length) return;
+  const n = cfg.count==='all' ? pool.length : Math.min(cfg.count, pool.length);
+  LS.set('gt-cfg', cfg);
+  launch(shuffle(pool).slice(0,n), cfg.mode, cfg.shuffle);
+}
+
+/* ── Trang chủ ── */
+function renderHome(){
+  stopTimer(); S = null;
+  const pool = poolFor(cfg);
+  const n = cfg.count==='all' ? pool.length : Math.min(cfg.count, pool.length);
+  const last = LS.get('gt-last');
+  const kinds = [['all','Tất cả'],['mc','4 đáp án'],['tf','Đúng / Sai']];
+  const counts = [10,20,30,50,'all'];
+  const topicCount = id => BANK.filter(q=>q.t===id && (cfg.kind==='all'||q.k===cfg.kind)).length;
+  const kindLabel = {all:'cả hai dạng', mc:'dạng 4 đáp án', tf:'dạng đúng/sai'}[cfg.kind];
+  $app.innerHTML = `
+  <header class="hero">
+    <div class="eyebrow">Ôn tập trắc nghiệm</div>
+    <h1>Giao tiếp đa văn hóa</h1>
+    <p class="lede">${BANK.length} câu từ bộ tổng hợp 7 bài và đề ôn kỹ năng giao tiếp. Mỗi câu có giải thích. Mỗi lần làm lại, thứ tự câu hỏi và đáp án đều được đảo.</p>
+    <div class="greet" aria-hidden="true"><span>Xin chào</span><span>Hello</span><span>Bonjour</span><span lang="zh">你好</span><span lang="ja">こんにちは</span><span lang="ko">안녕하세요</span><span lang="ar" dir="rtl">مرحبا</span></div>
+    ${last ? `<div class="last">Lần làm gần nhất: <b>${last.score}/${last.total}</b> <span style="color:var(--muted)">· ${esc(last.date)}</span></div>` : ''}
+  </header>
+
+  <section class="card" aria-label="Thiết lập đề">
+    <div class="field">
+      <div class="label"><span>Chủ đề</span>
+        <span class="links"><button class="linkbtn" data-act="all">Chọn hết</button><button class="linkbtn" data-act="none">Bỏ hết</button></span></div>
+      <div class="chips">
+        ${TOPICS.map(t=>`<button class="chip" data-act="topic" data-v="${t.id}" aria-pressed="${cfg.topics.includes(t.id)}">
+          <span class="box">${ICON_BOX}</span>
+          <span class="nm"><small>${esc(t.tag)}</small><span>${esc(t.name)}</span></span>
+          <span class="n">${topicCount(t.id)}</span></button>`).join('')}
+      </div>
+    </div>
+    <div class="field">
+      <div class="label"><span>Dạng câu hỏi</span></div>
+      <div class="seg">${kinds.map(([v,l])=>`<button data-act="kind" data-v="${v}" aria-pressed="${cfg.kind===v}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="field">
+      <div class="label"><span>Số câu</span></div>
+      <div class="seg">${counts.map(v=>`<button data-act="count" data-v="${v}" aria-pressed="${String(cfg.count)===String(v)}">${v==='all'?'Tất cả':v}</button>`).join('')}</div>
+    </div>
+    <div class="field">
+      <div class="label"><span>Chế độ</span></div>
+      <div class="modes">
+        <button class="mode" data-act="mode" data-v="practice" aria-pressed="${cfg.mode==='practice'}"><b>Luyện tập</b><small>Chọn xong là biết đúng sai và đọc giải thích ngay.</small></button>
+        <button class="mode" data-act="mode" data-v="exam" aria-pressed="${cfg.mode==='exam'}"><b>Thi thử</b><small>Làm hết rồi nộp bài, xem đáp án và giải thích ở cuối.</small></button>
+      </div>
+    </div>
+    <div class="field">
+      <button class="toggle" data-act="shuffle" aria-pressed="${cfg.shuffle}">
+        <span class="sw"></span>
+        <span><b>Đảo câu hỏi và đáp án</b><small>Khi làm lại, hai thứ này luôn được đảo mới.</small></span>
+      </button>
+    </div>
+  </section>
+
+  <div class="startbar">
+    <button class="btn primary block" data-act="start" ${pool.length? '' : 'disabled'}>${pool.length ? `Bắt đầu · ${n} câu` : 'Chưa có câu nào phù hợp'}</button>
+    <div class="hint">${pool.length ? `Có ${pool.length} câu ${kindLabel} trong các chủ đề đã chọn.` : 'Hãy chọn ít nhất một chủ đề.'}</div>
+  </div>
+  <p class="foot">Nội dung lấy từ file tổng hợp ôn tập Giao tiếp đa văn hóa. Phần “Đề ôn · Kỹ năng giao tiếp chung” trong file gốc không có đáp án, nên đáp án ở phần này theo kiến thức giao tiếp phổ biến và được ghi chú trong giải thích.</p>`;
+}
+
+/* ── Màn làm bài ── */
+function optionHtml(it){
+  const practice = S.mode==='practice', showFb = practice && answered(it);
+  const q = it.q;
+  if(q.k==='tf'){
+    return `<div class="tf" role="group" aria-label="Chọn đúng hoặc sai">${[[true,'Đúng'],[false,'Sai']].map(([v,l])=>{
+      let cls='opt';
+      if(showFb){ if(v===q.a) cls+=' ok'; else if(it.picked===v) cls+=' bad'; else cls+=' dim'; }
+      else if(it.picked===v) cls+=' sel';
+      const mk = showFb ? (v===q.a?ICON_OK:(it.picked===v?ICON_NO:'')) : '';
+      return `<button class="${cls}" data-act="pick" data-v="${v}" ${showFb?'disabled':''} aria-pressed="${it.picked===v}"><span class="t">${l}</span>${mk}</button>`;
+    }).join('')}</div>`;
+  }
+  const ci = correctIdx(it);
+  return `<div class="opts" role="group" aria-label="Các đáp án">${opts(it).map((txt,j)=>{
+    let cls='opt';
+    if(showFb){ if(j===ci) cls+=' ok'; else if(it.picked===j) cls+=' bad'; else cls+=' dim'; }
+    else if(it.picked===j) cls+=' sel';
+    const mk = showFb ? (j===ci?ICON_OK:(it.picked===j?ICON_NO:'')) : '';
+    return `<button class="${cls}" data-act="pick" data-v="${j}" ${showFb?'disabled':''} aria-pressed="${it.picked===j}"><span class="k">${LETTERS[j]}</span><span class="t">${esc(txt)}</span>${mk}</button>`;
+  }).join('')}</div>`;
+}
+function correctText(it){
+  const q = it.q;
+  return q.k==='tf' ? (q.a?'Đúng':'Sai') : `${LETTERS[correctIdx(it)]}. ${opts(it)[correctIdx(it)]}`;
+}
+function feedbackHtml(it){
+  const ok = isRight(it);
+  return `<div class="fb ${ok?'ok':'bad'}" role="status">
+    <div class="hd">${ok ? 'Chính xác' : 'Chưa đúng'}</div>
+    ${ok ? '' : `<div class="ans">Đáp án đúng: ${esc(correctText(it))}</div>`}
+    <div class="why">${esc(it.q.e)}</div></div>`;
+}
+function navGrid(){
+  return `<div class="navgrid" aria-label="Danh sách câu hỏi">${S.items.map((it,i)=>{
+    let c='';
+    if(S.mode==='practice' && answered(it)) c = isRight(it)?'ok':'bad';
+    else if(answered(it)) c='has';
+    if(i===S.i) c+=' cur';
+    return `<button class="${c}" data-act="goto" data-v="${i}" aria-label="Câu ${i+1}${answered(it)?', đã trả lời':''}">${i+1}</button>`;
+  }).join('')}</div>`;
+}
+function renderQuiz(){
+  const it = S.items[S.i], q = it.q, total = S.items.length;
+  const practice = S.mode==='practice';
+  const last = S.i === total-1;
+  const nAns = S.items.filter(answered).length;
+  const showFb = practice && answered(it);
+  const t = TOPIC[q.t];
+  let bottom;
+  if(S.confirm){
+    const un = total - nAns;
+    bottom = `<div class="confirm" role="alertdialog" aria-live="assertive">
+      <p>${S.confirm==='exit' ? 'Thoát bài đang làm? Kết quả hiện tại sẽ không được lưu.' : (un ? `Bạn còn ${un} câu chưa trả lời. Những câu này tính là sai. Nộp bài ngay?` : 'Nộp bài và xem kết quả?')}</p>
+      <div class="row"><button class="btn primary" data-act="${S.confirm==='exit'?'exit-yes':'submit-yes'}">${S.confirm==='exit'?'Thoát':'Nộp bài'}</button><button class="btn" data-act="confirm-no">Làm tiếp</button></div></div>`;
+  } else if(practice){
+    bottom = `<div class="nav"><button class="btn" data-act="prev" ${S.i===0?'disabled':''}>Câu trước</button><span class="sp"></span>
+      ${last ? `<button class="btn primary" data-act="submit" ${answered(it)?'':'disabled'}>Xem kết quả</button>` : `<button class="btn primary" data-act="next" ${answered(it)?'':'disabled'}>Câu tiếp</button>`}</div>`;
+  } else {
+    bottom = `<div class="nav"><button class="btn" data-act="prev" ${S.i===0?'disabled':''}>Câu trước</button><span class="sp"></span>
+      ${last ? `<button class="btn primary" data-act="submit">Nộp bài</button>` : `<button class="btn primary" data-act="next">Câu sau</button>`}</div>`;
+  }
+  $app.innerHTML = `
+  <div class="qtop">
+    <button class="btn ghost" style="padding:6px 12px;font-size:14px" data-act="exit">Thoát</button>
+    <span class="count">Câu ${S.i+1}/${total}</span>
+    <span class="sp"></span>
+    <span class="timer" id="timer" aria-label="Thời gian làm bài">${fmtTime(S.elapsed)}</span>
+    ${practice ? '' : `<button class="btn" style="padding:6px 14px;font-size:14px" data-act="submit">Nộp bài</button>`}
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:${(nAns/total*100).toFixed(1)}%"></i></div>
+  <section class="card">
+    <div class="qmeta"><span class="pill">${esc(t.tag)} · ${esc(t.name)}</span><span class="pill amber">${q.k==='tf'?'Đúng hay sai?':'Chọn 1 đáp án'}</span></div>
+    <h2 class="qtext">${esc(q.q)}</h2>
+    ${optionHtml(it)}
+    ${showFb ? feedbackHtml(it) : ''}
+    ${bottom}
+  </section>
+  ${navGrid()}`;
+}
+
+function pick(v){
+  const it = S.items[S.i];
+  if(S.mode==='practice' && answered(it)) return;
+  it.picked = it.q.k==='tf' ? (v==='true') : Number(v);
+  renderQuiz();
+}
+function go(i){ if(i<0||i>=S.items.length) return; S.i=i; S.confirm=null; renderQuiz(); window.scrollTo(0,0); }
+function finish(){
+  S.done = true; stopTimer(); S.elapsed = Math.floor((Date.now()-S.t0)/1000);
+  const right = S.items.filter(isRight).length;
+  const d = new Date();
+  LS.set('gt-last', {score:right, total:S.items.length, date:d.toLocaleDateString('vi-VN')});
+  renderResult(); window.scrollTo(0,0);
+}
+
+/* ── Kết quả ── */
+let filter = 'all';
+function reviewHtml(it, n){
+  const q = it.q, ok = isRight(it), skipped = !answered(it);
+  const t = TOPIC[q.t];
+  let body;
+  if(q.k==='tf'){
+    const yours = skipped ? 'Bỏ qua' : (it.picked?'Đúng':'Sai');
+    body = `<div class="tfline"><span>Đáp án đúng: <b class="ok">${q.a?'Đúng':'Sai'}</b></span><span>Bạn chọn: <b class="${skipped?'':(ok?'ok':'bad')}">${yours}</b></span></div>`;
+  } else {
+    const ci = correctIdx(it);
+    body = `<div class="opts">${opts(it).map((txt,j)=>{
+      let cls='opt', tag='';
+      if(j===ci){ cls+=' ok'; tag = it.picked===j ? 'Bạn chọn · Đúng' : 'Đáp án đúng'; }
+      else if(it.picked===j){ cls+=' bad'; tag='Bạn chọn'; }
+      else cls+=' dim';
+      return `<div class="${cls}"><span class="k">${LETTERS[j]}</span><span class="t">${esc(txt)}</span>${tag?`<span class="tag">${tag}</span>`:''}</div>`;
+    }).join('')}</div>`;
+  }
+  return `<article class="rv ${skipped?'':(ok?'ok':'bad')}">
+    <div class="hd"><span>Câu ${n}</span><span>·</span><span>${esc(t.tag)}</span><span class="res ${skipped?'skip':(ok?'ok':'bad')}">${skipped?'Bỏ qua':(ok?'Đúng':'Sai')}</span></div>
+    <p class="qq">${esc(q.q)}</p>${body}
+    <div class="why"><b>Giải thích.</b> ${esc(q.e)}</div></article>`;
+}
+function renderResult(){
+  const total = S.items.length;
+  const right = S.items.filter(isRight).length;
+  const skipped = S.items.filter(it=>!answered(it)).length;
+  const wrong = total - right - skipped;
+  const pct = Math.round(right/total*100);
+  const msg = pct>=90 ? ['Xuất sắc','Bạn nắm rất chắc phần này.'] : pct>=75 ? ['Làm tốt','Chỉ còn vài chỗ cần xem lại.'] : pct>=50 ? ['Khá','Xem lại các câu sai bên dưới rồi làm lại.'] : ['Cần ôn thêm','Đọc phần giải thích và thử làm lại, thứ tự sẽ được đảo mới.'];
+  const byTopic = {};
+  S.items.forEach(it=>{ const b = byTopic[it.q.t] ||= {r:0,n:0}; b.n++; if(isRight(it)) b.r++; });
+  const rows = TOPICS.filter(t=>byTopic[t.id]).map(t=>{
+    const b = byTopic[t.id], p = Math.round(b.r/b.n*100);
+    return `<div class="row ${p<50?'low':p<75?'mid':''}"><span class="nm">${esc(t.tag)} · ${esc(t.name)}</span><span class="v">${b.r}/${b.n}</span><span class="tr"><i style="width:${p}%"></i></span></div>`;
+  }).join('');
+  const list = S.items.map((it,i)=>({it,n:i+1})).filter(({it})=> filter==='all' || (filter==='wrong' ? !isRight(it) : isRight(it)));
+  $app.innerHTML = `
+  <section class="card">
+    <div class="score">
+      <div class="ring" style="--p:${pct}"><div><span><b>${pct}%</b><small>${right}/${total} câu</small></span></div></div>
+      <div>
+        <h2>${msg[0]}</h2><p>${msg[1]}</p>
+        <div class="stats"><span class="g"><b>${right}</b> đúng</span><span class="r"><b>${wrong}</b> sai</span>${skipped?`<span class="m"><b>${skipped}</b> bỏ qua</span>`:''}<span><b>${fmtTime(S.elapsed)}</b> thời gian</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <h3 class="sect">Kết quả theo bài</h3>
+    <div class="tb">${rows}</div>
+  </section>
+  <section class="card">
+    <div class="actions">
+      <button class="btn primary wide" data-act="retake">Làm lại bộ này · đảo mới câu hỏi và đáp án</button>
+      <button class="btn" data-act="retake-wrong" ${total-right? '' : 'disabled'}>Làm lại ${total-right} câu sai</button>
+      <button class="btn" data-act="newset">Bộ câu hỏi mới</button>
+      <button class="btn ghost wide" data-act="home">Về trang chủ</button>
+    </div>
+  </section>
+  <h3 class="sect" style="margin-top:26px">Xem lại từng câu</h3>
+  <div class="filters" role="group" aria-label="Lọc câu hỏi">
+    <button data-act="filter" data-v="all" aria-pressed="${filter==='all'}">Tất cả (${total})</button>
+    <button data-act="filter" data-v="wrong" aria-pressed="${filter==='wrong'}">Câu sai (${total-right})</button>
+    <button data-act="filter" data-v="right" aria-pressed="${filter==='right'}">Câu đúng (${right})</button>
+  </div>
+  ${list.length ? list.map(({it,n})=>reviewHtml(it,n)).join('') : '<p class="empty">Không có câu nào trong mục này.</p>'}`;
+}
+
+/* ── Sự kiện ── */
+$app.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  switch(a){
+    case 'topic': cfg.topics = cfg.topics.includes(v) ? cfg.topics.filter(x=>x!==v) : cfg.topics.concat(v); renderHome(); break;
+    case 'all': cfg.topics = TOPICS.map(t=>t.id); renderHome(); break;
+    case 'none': cfg.topics = []; renderHome(); break;
+    case 'kind': cfg.kind = v; renderHome(); break;
+    case 'count': cfg.count = v==='all' ? 'all' : Number(v); renderHome(); break;
+    case 'mode': cfg.mode = v; renderHome(); break;
+    case 'shuffle': cfg.shuffle = !cfg.shuffle; renderHome(); break;
+    case 'start': startFromConfig(); break;
+    case 'pick': pick(v); break;
+    case 'next': go(S.i+1); break;
+    case 'prev': go(S.i-1); break;
+    case 'goto': go(Number(v)); break;
+    case 'submit': S.confirm='submit'; renderQuiz(); break;
+    case 'submit-yes': finish(); break;
+    case 'exit': S.confirm='exit'; renderQuiz(); break;
+    case 'exit-yes': renderHome(); window.scrollTo(0,0); break;
+    case 'confirm-no': S.confirm=null; renderQuiz(); break;
+    case 'filter': filter = v; renderResult(); break;
+    case 'retake': filter='all'; launch(S.items.map(x=>x.q), S.mode, true); break;
+    case 'retake-wrong': filter='all'; launch(S.items.filter(x=>!isRight(x)).map(x=>x.q), S.mode, true); break;
+    case 'newset': filter='all'; startFromConfig(); break;
+    case 'home': renderHome(); window.scrollTo(0,0); break;
+  }
+});
+document.addEventListener('keydown', e=>{
+  if(!S || S.done || S.confirm || e.ctrlKey || e.metaKey || e.altKey) return;
+  const it = S.items[S.i], k = e.key.toLowerCase();
+  if(it.q.k==='mc'){
+    const j = ['a','b','c','d'].indexOf(k); const n = ['1','2','3','4'].indexOf(k);
+    const idx = j>-1 ? j : n;
+    if(idx>-1){ pick(String(idx)); return; }
+  } else {
+    if(k==='1'||k==='d') { pick('true'); return; }
+    if(k==='2'||k==='s') { pick('false'); return; }
+  }
+  if(k==='arrowright'||k==='enter'){
+    if(S.mode==='practice' && !answered(it)) return;
+    if(S.i < S.items.length-1){ e.preventDefault(); go(S.i+1); }
+  } else if(k==='arrowleft'){ go(S.i-1); }
+});
+
+renderHome();
+})();
+</script>
+
+</body></html>
